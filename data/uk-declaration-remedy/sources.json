@@ -1,0 +1,42 @@
+{
+  "snapshots": [
+    {
+      "reporting_cutoff": "2025-07-31",
+      "publication_date": "2025-12-19",
+      "publication_url": "https://www.gov.uk/government/publications/responding-to-human-rights-judgments-2024-to-2025",
+      "pdf_url": "https://assets.publishing.service.gov.uk/media/6945786872075a1d4a50898f/Responding_to_human_rights_judgments_2024-2025__web_.pdf",
+      "sha256": "b9b25831b3ee60a9458a3bb61f3bcaf4ac3503c5cf65b28e528270e03039ea15",
+      "annex_pdf_pages": [57, 62],
+      "declaration_count": 63,
+      "status_counts": {
+        "overturned": 13,
+        "already_amended": 5,
+        "remedial_order": 11,
+        "other_legislation": 16,
+        "various_measures": 1,
+        "open_to_appeal": 4,
+        "proposed_remedial_order": 6,
+        "under_consideration": 7
+      }
+    },
+    {
+      "reporting_cutoff": "2026-07-31",
+      "publication_date": "2026-11-27",
+      "publication_url": "https://www.gov.uk/government/publications/responding-to-human-rights-judgments-2025-to-2026",
+      "pdf_url": "https://assets.publishing.service.gov.uk/media/6b0013087139d256bd5d5084/47.38_Responding_to_human_rights_judgments_2025-2026_FINAL_WEB.pdf",
+      "sha256": "2b103724821b2cf6c06e6d3ccce11169d275c51832b50087eb7b2423cd53ddc7",
+      "annex_pdf_pages": [56, 61],
+      "declaration_count": 64,
+      "status_counts": {
+        "overturned": 20,
+        "already_amended": 5,
+        "remedial_order": 11,
+        "other_legislation": 17,
+        "various_measures": 1,
+        "open_to_appeal": 4,
+        "proposed_other_legislation": 3,
+        "under_consideration": 3
+      }
+    }
+  ]
+}
