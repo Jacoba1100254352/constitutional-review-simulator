@@ -7,13 +7,16 @@ weight, score, row or denominator in those editions.
 
 ## Revision and interface
 
-I compared Constitutional Review `8b29a5b` and
+I compared Constitutional Review `8b29a5b` and the revised article at
 `18acc17c819e5880db7483cc64e91e5157cfa461` with Cumulative's
 `data/inputs/input-lock.json` and `data/edition-2026-12-28/manifest.json`
 at Cumulative revision `da0bbc12b02ab769cbcfe5a5d49772a2a592f612`.
-That edition identifies `4401890` for this source. The three analytical
-exports still match the older input lock exactly. The December edition
-uses different line endings for the third. Its parsed contents agree.
+I repeated the comparison for the final review files at
+`456e00fd3ecb51765af5ec7acaf03bb0e6a19057` against Cumulative
+`7b2e89729e90663dc8b92acaa969e5edec043f2f`. The December edition
+identifies `4401890` for this source. The three analytical exports still
+match the older input lock exactly. Normalizing line endings accounts for
+every byte of the difference in the December copy of the third file.
 
 | Interface under reports | SHA-256 in Constitutional Review | Consequence |
 | --- | --- | --- |
@@ -25,6 +28,14 @@ uses different line endings for the third. Its parsed contents agree.
 supersedes the earlier *Stress-Testing Constitutional Review Design Bundles*
 manuscript for current interpretation. Its SHA-256 is
 `1d3fd772a9acd4c8db97baac920cb838691a35c29b9fb5303842d4b9797c0eea`.
+The [supplement](../paper/supplementary-appendix.tex) at `456e00f` has SHA-256
+`27458f1d014f154bd712d52417dd73c7e640caa992e42481d2da4a9f4a30f582`.
+Its Figure 5 corrects the display of the 35 paired docket scores. The
+score data and the article text stayed the same as at `18acc17`.
+The [UK register and note](../docs/uk-declaration-rebuild.md) at
+`895bbedcd783419c65a1f057fd65e0f88ea713ed` supply no input to either
+Cumulative edition.
+
 The two archived manuscript hashes remain
 `b36a1a4c37932aca35e728f03c4bc6b252f0daa9398ed99568baa6fc2ce95d30`
 and `838c0ae1f8aa9fbfa5a398893e47585011a496233ebc66b47afb87222407de67`.
