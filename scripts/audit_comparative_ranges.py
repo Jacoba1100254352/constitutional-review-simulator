@@ -110,10 +110,10 @@ def summary(pairs, draws):
 def evidence_type(key, profile):
     if key in ("case_selection_access", "legislative_response_credibility"):
         return "proxy: mean index from rounded case scores"
-    if profile == "uk-human-rights-doi-2025":
+    if profile == "uk-human-rights-doi-2025" and key == "legislative_response_rate":
         return "proxy: generic reply among all cases"
     if key == "reply_given_declaration":
-        return "mechanism check: reply is not complete enactment"
+        return "mechanism check: generic reply per declaration, enactment unobserved"
     if key == "compliance_rate":
         return "proxy: simulated compliance versus implementation study"
     if profile.startswith(("germany-", "south-africa-", "echr-")) and key == "intake_acceptance_rate":

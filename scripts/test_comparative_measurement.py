@@ -4,13 +4,19 @@ import sys
 import unittest
 from unittest.mock import patch
 
-from audit_comparative_ranges import summary
+from audit_comparative_ranges import evidence_type, summary
 
 with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "paper/scripts"), *sys.path]):
     from audit_estimands import sign_patterns, summarize
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_declaration_denominator_is_labeled_separately(self):
+        profile = "uk-human-rights-doi-2025"
+        self.assertIn("per declaration", evidence_type("reply_given_declaration", profile))
+        self.assertIn("all cases", evidence_type("legislative_response_rate", profile))
+        self.assertIn("index", evidence_type("legislative_response_credibility", profile))
+
     def test_resample_counts_by_whole_run(self):
         result = summary([(0, 0), (1, 1), (0, 9)], [(0, 0, 0), (1, 1, 2), (1, 2, 2)])
         self.assertAlmostEqual(float(result["pooled"]), .1)

@@ -7,11 +7,11 @@
     "reports/constitutional-review-validation-v1-calibration.csv": "134a6b240d67cacd3c71f77bc0efd085303d7f32bd37f577291a5a45c67fb147",
     "reports/constitutional-review-validation-v1-cases.csv.gz": "376bc0e9c44dce16e1d86b4cec02e633882737c01388d4ac8ef9c043b58bc84f",
     "reports/constitutional-review-validation-v1.csv": "1a0a8e333bb97ba2c0bfd1587a2d69620179750310e2053d21f02f2719d30104",
-    "scripts/audit_comparative_ranges.py": "3e78a01d31f96dec4a34e056df5b60677661868976ffdc18fa33bbf8c1a493d8",
+    "scripts/audit_comparative_ranges.py": "5a60d231ebb4c5a9dcbf27c62f48413a64cb81e3656d28ec1c168248e5b28ac1",
     "src/main/java/courtsim/experiment/CampaignCalibrationEvaluator.java": "d5d90d294d803e30358ca213c0640b9c2319f1d16957738d6d885eadcd87cacb"
   },
   "method": "linear percentile at .025 and .975",
-  "outputSha256": "d85cac1fdc7cc720277a141f1653823c88f4f990ef08092afaca6a0d94ce5e5c",
+  "outputSha256": "31f49be6bd7908cd80dcf93ebd4eb44b7635f655c51a1833aeb8e118d4c955a1",
   "replicates": 2000,
   "seed": 20261228
 }
