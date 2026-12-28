@@ -1,10 +1,14 @@
 # Accessibility Descriptions
 
-These descriptions are prepared for JLC/Cambridge accessibility materials. They
-should be submitted or adapted with the manuscript if figures and tables remain
-in the article.
+Figure and table descriptions follow the labels in the two editable documents.
 
 ## Figures
+
+`fig:invalidation` shows the share of cases invalidated on a common scale. In the
+current design 112,555 invalidations count for 22.55% of 499,200 reviewed cases
+and 39.47% of 285,180 merits cases. Under follow-up all 499,200 cases reach
+the merits and 187,787 are invalidated, or 37.62% on either denominator.
+The two designs therefore switch order.
 
 `fig:model-pipeline`: Flow diagram showing the simulator pipeline as separate
 audit points: institutional design set, world and case generation, institutional
@@ -15,7 +19,7 @@ reaction, cost, and period turnover or political-culture state.
 `fig:emergency-docket`: Horizontal grouped bar chart comparing six court-design
 scenarios on emergency-process irregularity, emergency reason-giving, and merits
 follow-up. The current-style court is marked `CUR*` and has higher emergency-process irregularity than the
-reasoned emergency, cross-checking, council, and hybrid designs.
+reasoned emergency, dual-court, council and hybrid designs.
 
 `fig:paired-import`: Supplementary line chart comparing directional display
 scores across five docket sources: generated baseline, all imported legislative
@@ -29,8 +33,8 @@ democratic constitutionalism. The current-style court is marked `CUR*`.
 Filled markers show court architectures and open markers show mechanism
 scenarios, all labeled so readers can compare
 cost against the rights, responsiveness, legitimacy, compliance, feasibility,
-implementation, access, response credibility, feasibility, and veto-relocation
-measure.
+implementation, access, response credibility and veto-relocation
+components of the composite.
 
 `fig:mechanism-tradeoff`: Scatterplot of mechanism scenarios only. The
 horizontal axis is veto-relocation risk and the vertical axis is democratic
@@ -40,41 +44,12 @@ statement, and mandatory legislative-response mechanisms are labeled.
 
 ## Tables
 
-`tab:design-space`: Table listing the scenario groups used in the reported
-stress tests: court architecture variants, emergency-review procedure,
-dialogic and weak-form mechanisms, front-end and access mechanisms, stylized
-archetype presets, and feasibility constraints.
-
-`tab:model-transparency`: Table summarizing model-input families, scale or
-construction, model role, and evidentiary status for generated case facts,
-world context, institutional rules, model weights, and external source ranges.
-
-`tab:metrics`: Table grouping the simulator's outcome metrics into legal
-performance, political alignment, democratic constitutionalism, noncourt
-mechanisms, emergency docket, legitimacy and conflict, pipeline and intake,
-coalitions and recusals, compliance, and institutional cost categories.
-
-`tab:mechanical-diagnostic`: Table separating mechanically implied model
-patterns from downstream tests. It explains when emergency-reasoning,
-no-relief-without-merits, appointment, and weak-form response results should be
-read as implementation checks rather than substantive tradeoffs.
-
-`tab:calibration-targets`: Table listing selected external calibration targets
-for U.S. Supreme Court doctrine and emergency activity, public trust, and
-comparative court intake or invalidation benchmarks. Columns report the court
-and period, target label, observed value, target range, sample size, and
-reliability.
-
 `tab:validation-summary`: Table listing external source-range checks for
 U.S. emergency-docket, Canadian, French, UK, ECHR, and CJEU-inspired archetype
-presets with counted direct targets. Columns show the scenario preset, count of
+presets with counted targets, including proxies. Columns show the scenario preset, count of
 mapped targets falling within documented ranges, median target gap, and the
-largest current miss, if any.
-
-`tab:validation-miss-interpretation`: Main-text table listing out-of-range
-source-range checks when any remain, or a no-current-miss statement when all
-validation-counted checks fall within their documented ranges. The full
-generated source-range table remains in the replication files.
+largest miss. Two point estimates fall outside the bands, CJEU compliance
+above the band and French QPC nonconformity below it.
 
 `tab:baseline-results`: Table listing selected baseline estimates for court
 architecture scenario codes. Columns report design label, democratic
@@ -128,10 +103,9 @@ calibration source-observation row by profile, target, method, sample size,
 reliability, and source-status category. Rows without direct URLs or sample
 counts are identified as provisional synthesis targets.
 
-`tab:supp-validation-misses`: Supplementary long table listing all out-of-range
-source-range checks retained in the generated miss roadmap, or the generated
-no-current-miss statement when none remain. Columns show the target, model value
-versus source range, miss category, next action, and gap when rows exist.
+`tab:supp-validation-misses`: Two comparisons fall outside their ranges.
+The CJEU compliance gap is 0.010 and the French merits gap is 0.006.
+The table describes differences between official and simulated populations.
 
 `tab:supp-measurement-audit`: Supplementary table of nine source proportions,
 showing court and period, measured quantity, numerator and denominator, rate,
@@ -144,11 +118,6 @@ missing source orders.
 `tab:supp-research-roadmap`: Supplementary long table listing the empirical
 data-development files, row counts, and the purpose of each file. It
 distinguishes source-gathering tasks from calibration targets.
-
-`tab:supp-artifacts`: Supplementary long table inventorying generated
-aggregate output artifacts and file sizes. A note explains that compressed
-case-level exports are reproducible from the simulation commands but omitted
-from the tracked size table because they are local large artifacts.
 
 `tab:historical-scores`: Four fixed forecasts evaluated on 66 new-term disputes.
 Columns show Brier score, log loss, and total variation, all lower-is-better.

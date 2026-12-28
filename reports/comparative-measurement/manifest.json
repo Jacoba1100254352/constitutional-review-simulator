@@ -7,7 +7,7 @@
     "data/historical/SCDB_2026_01-docket.csv": "b3c11132e2b4ad621e48925019ef14a4e2495951affa50edd84621e2f6da2450",
     "docs/comparative-measurement-addendum.md": "a4e7ff59e097fbdeae3f976ea7d40ad772448ac29a744eeace914df4babf88ec",
     "docs/historical-robustness-analysis-contract.md": "8b8e1a645bf5a18e39cc2118126dfd9faef73d0590d88cc6a27be7b5ef01f0ea",
-    "paper/scripts/audit_estimands.py": "7e88c0d61b08105ee6e1a850a62de67f1e23098486eb5443fc16f3b27fdee2ac",
+    "paper/scripts/audit_estimands.py": "593f624a40e0382833f0937c60eb13afbc4a1a074b45a717533554ba6a9279e9",
     "paper/scripts/generate_historical_tables.py": "ab1284e73c709f11b17991cb07b80e26a6eb1b1cc815c1601fd4d5e9de4ac044",
     "reports/constitutional-review-historical-benchmark-v1-first-evaluation.json": "4344593b9c6db932ce06ef7e5084d2f9577d838208f3f6df3be354142c7c08cb",
     "reports/constitutional-review-historical-robustness-v1-analysis-manifest.json": "d0747a10d5bb5169b0b4cc6b4b9669f4cf2f8e3cac5659174dce31fbebac93eb",
@@ -34,7 +34,8 @@
   "outputs": {
     "checks.json": "7feedd9d38df5307a4b8c996c10e5cfe60e656a0cacfdded82cad1378701fbce",
     "grid.csv": "2a07d20902069eac1f895e05d0d0df1aa39a2b2d2916b663200f66a8c9eea011",
-    "measurement_support.tex": "4177083bcd1806ef8569de522a6521f6e8674de039ca565298b0e9fc00ea3ff2",
+    "measurement_invalidation.tex": "8545303dae438cfb7e8f67d64b6c898df8c272dc565f78614404392a0ae5339b",
+    "measurement_support.tex": "96704008d233f4c714081b665c822defaab225b9e76600d2b5bc7d4d90508a42",
     "paired-support.csv": "9a66b4be83ac084068e5413e6a511436263c385e5dd494bccae8299de1d61411",
     "risk-sets.csv": "4a6a9caf773d15537d3f942e233031b548ce252edf3c2045fd817e265eb6ccb6"
   },

@@ -194,9 +194,8 @@ def build_report(audits: list[PageAudit], pdf: Path) -> str:
             "",
             "## Reading Notes",
             "",
-            "- The design-space longtable begins near its first textual reference and continues naturally onto the next page without creating a float-only page.",
-            "- The paired-import figure moves to the next page after its first reference, but the preceding page is already densely filled with tables and text, so this is not a blank-page float problem.",
-            "- The cost-score and mechanism-tradeoff plots are placed with the comparative-experiment discussion, where they function as tradeoff maps rather than as late design recommendations.",
+            "- The page map identifies both the numbered captions and mentions in running text.",
+            "- Rendered text and figure density provide a screen for avoidable gaps. A final references page can legitimately end early.",
             "- Re-run `make figure-placement-audit` after changing generated figures, captions, table widths, or float placement.",
         ]
     )

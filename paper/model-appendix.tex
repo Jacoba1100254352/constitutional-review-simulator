@@ -1,106 +1,77 @@
-\section*{Formal Model Appendix}
+\section*{Rules behind the comparisons}
 
-This appendix states the model in compact notation so the simulation can be evaluated without first reading the implementation source. The implementation remains deterministic conditional on the random seed, scenario configuration, world specification, and imported legislative signals.
+I use $[x]$ for truncation to $[0,1]$ and $\mathbf{1}$ for an indicator. Each $U_b$ denotes a fresh uniform draw on $[0,b)$. Scores below are fixed constructions. The rules apply to reviewed disputes unless otherwise specified. The source module names in Table~\ref{tab:supp-model-crosswalk} identify the remaining branches and coefficients.
 
-\subsection*{Units and Inputs}
+\subsection*{Disputes, objects and time}
 
-Each simulated observation is a case $i$ in review period $t$ under institutional design $d$. The generated case vector is
+The primary unit is a dispute $i$ in review period $t$ under design $d$. Objects are nested within the dispute. A change in the number of challenged objects need not change the number of cases. I use the common docket for comparisons within a profile, context and run. The post-decision state from earlier cases within a run enters later decisions. I preserve those links in resampling.
+
+The generator draws doctrine, policy domain, jurisdiction and lower-court route, then creates correlated attributes. Rights threat $r$ varies with policy distance and the world's threat rate. Urgency $u$ reflects emergency pressure and high $r$. Salience $s$ and ambiguity $a$ affect lower-court conflict $\ell$. The case carries time to review, a function of urgency, conflict, ambiguity, certiorari pressure, route and a random draw. It precedes institutional handling. Values such as panel skew can be signed and route depth is a count. Only the specified indices use unit bounds. The legislative import exercise maps support, mandate, capture, volatility and challenge pressure to case attributes under a separate input option.
+
+\subsection*{Intake and the filing denominator}
+
+I first mark an emergency $E$ if the generated case type is emergency or if
 \[
-x_i = (r_i, u_i, a_i, s_i, p_i, m_i, e_i, \ell_i, q_i, z_i),
+          .72u+.28\,\text{emergency pressure}+U_{.18}>\tau_E.
 \]
-where $r_i$ is rights threat, $u_i$ urgency, $a_i$ legal ambiguity, $s_i$ constitutional salience, $p_i$ public support, $m_i$ legislative mandate, $e_i$ executive pressure, $\ell_i$ lower-court conflict, $q_i$ state-federal tension, and $z_i$ policy-domain position. A world context $w$ supplies public trust, legislative conflict, partisan pressure, party fragmentation, government control, electoral time pressure, civil-society capacity, implementation capacity, and legal-tradition compatibility. For source-range archetype runs, those context inputs are read from \texttt{config/context/country-year-context.csv}; for other campaigns, they are stress-case parameters.
+The thresholds are .46 for fast, .55 for a reasoned panel, .60 for full-court emergency and .58 for merits follow-up. The reasoned-review treatment in the article uses the last of these. The council and weak-form base designs use the reasoned panel.
 
-\subsection*{Variable Scales and Parameter Status}
-
-All continuous case and world fields are bounded to $[0,1]$ after generation or import. Generated case facts are not independent uniform samples: rights threat is anchored by the world rights-threat rate and policy distance; public support falls as rights threat rises; urgency rises with emergency pressure and high rights threat; salience rises with rights threat and policy distance; lower-court conflict rises with salience, ambiguity, state-federal tension, and pipeline path; and litigant capacity, public-interest support, and government repeat-player advantage vary by policy domain and world context. Imported legislative signals preserve policy domain when available and otherwise map legislative support, mandate, capture, volatility, and challenge-pressure fields into the same bounded case vector.
-
-\begin{center}
-\scriptsize
-\begin{tabular}{@{}p{0.20\linewidth}p{0.30\linewidth}p{0.18\linewidth}p{0.22\linewidth}@{}}
-\toprule
-Family & Construction & Main correlations & Status \\
-\midrule
-Case facts & Bounded generated or imported values for rights threat, mandate, support, urgency, ambiguity, salience, lower-court conflict, and executive pressure. & Rights threat with salience and urgency; ambiguity with lower-court conflict; support inversely with rights threat. & Design-prior docket generator. \\
-World context & Appointment polarization, emergency pressure, legislative conflict, public trust, partisan pressure, fragmentation, government control, electoral pressure, civil society, implementation, and legal-tradition compatibility. & Political conflict affects public trust, compliance, response, and appointment pressure. & Stress-case controls; country-context rows support source checks. \\
-Institutional rules & Scenario-coded appointment, size, tenure, removal, recusal, docket control, emergency procedure, review timing, threshold, council/cross-checking, override, and weak-form flags. & Rules interact with case facts through access, voting, emergency, response, compliance, and cost models. & Institutional mapping or mechanism flag. \\
-Composite weights & Stated coefficients in intake, vote, emergency, response, compliance, conflict, legitimacy, cost, and display-score formulas. & Not estimated; alternative profiles and stress sweeps test dependence. & Explicit design priors, not fitted coefficients. \\
-External targets & Source-backed target ranges only when URL, denominator, construction note, and direct simulator analogue are present. & None assumed; misses are calibration roadmap items. & Source-range comparison. \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\subsection*{Intake and Case Selection}
-
-The intake universe expands each generated case into expected filings $F_i$ and screened filings $S_i$:
-\[
-F_i = 1 + \lfloor 7A_d + 3r_i + 2s_i + 2\ell_i + H_i \rfloor,
-\quad
-S_i = \max(1, \lfloor F_i \alpha_i \rfloor),
-\]
-where $A_d$ is the scenario's structural access level, $H_i$ is an emergency or high-salience increment, and $\alpha_i$ is the intake acceptance probability after docket-control screening. Review occurs when a weighted access score exceeds the design-specific threshold:
-\[
-\Pr(R_i = 1) = g(A_d, r_i, s_i, a_i, \ell_i, u_i, \text{ombudsman}_i, \text{public-defender}_i, \text{rights-statement}_i).
-\]
-The reported \texttt{reviewRate} is $\sum R_i/N$ and \texttt{intakeAcceptanceRate} is $\sum R_i/\sum F_i$.
-
-\subsection*{Merits and Emergency Decisions}
-
-The primary vote share for invalidation is generated from justice ideology, rights sensitivity, institutionalism, case facts, and design thresholds. In compact form:
-\[
-V_i = h(J_{dt}, r_i, a_i, s_i, e_i, z_i, \tau_d, \rho_d),
-\]
-where $J_{dt}$ is the period-specific court composition, $\tau_d$ is the invalidation threshold, and $\rho_d$ captures recusal, panel, en banc, cross-checking, and council-screening rules. Merits invalidation occurs when $V_i \geq \tau_d$ and the case has reached merits review. Emergency relief is modeled separately from merits invalidation:
-\[
-E_i = 1[u_i + \eta_w > \theta_d], \quad
-\text{Relief}_i = k(E_i, r_i, u_i, e_i, \text{procedure}_d, \text{reasons}_i, \text{vote-disclosure}_i).
-\]
-This separation is why emergency relief, reason-giving, vote disclosure, public disagreement, merits review, and merits invalidation are distinct report columns.
-
-\subsection*{Mechanism Flags}
-
-Design-specific mechanisms are observed rather than folded into a single court-variant label. The model records weak-form declarations, suspended declarations, formal overrides, rights-impact statements, ombudsman-triggered access, constitutional public-defender participation, pre-enactment review, abstract review, panel/en banc review, cross-checking, and constitutional-council screening. For supranational review, the CJEU-style route vector is
-\[
-(P_i,A_i,D_i,O_i) \sim \text{Categorical}(\pi_P(x_i), \pi_A(x_i), \pi_D(x_i), 1-\pi_P-\pi_A-\pi_D),
-\]
-with preliminary-reference, appeal, and direct-action probabilities bounded around the official 2024 route mix used in source-range checks.
-
-\subsection*{Legislative Response}
-
-A legislative-response opportunity is triggered by weak-form declarations, suspended declarations, mandatory response cycles, formal override structures, or high-salience invalidations. Response credibility is
+A generated case passes the review gate $R$ when $A$ times the jurisdiction's access weight plus $U_{.24}$ exceeds .48. In \texttt{IntakeModel.shouldReview}, $A$ starts at .25 for full court or .48 for a council. It adds $.26r+.22s+.16\ell+.18E-.05a$ plus contributions from certiorari pressure, panel skew, jurisdictional tensions, route, representation, intervention and party resources. This gate precedes the estimate of represented filings. To obtain that estimate I scale the design's base acceptance by case, docket-control and source factors and truncate the result $q$ to $[.003,.82]$. Let $h$ be screening intensity. Rounding to the nearest integer gives
 \[
 \begin{aligned}
-C_i={}&c_0+c_1r_i+c_2p_i+c_3m_i
-+c_4\text{civil-society}_w+c_5\text{implementation}_w\\
-&-c_6\text{fragmentation}_w-c_7\text{electoral-pressure}_w.
+ B&=\max(1,\operatorname{round}(1/q)),\\
+ F&=\max(1,\operatorname{round}(B(1+.20a+.18\ell+.24E+.18h))),\\
+ S&=\max(0,F-R).
 \end{aligned}
 \]
-The reported response rate is the share of cases with a response; reply delay is normalized to the $[0,1]$ review-period scale; timely response is the share of responses completed before the scenario deadline. Runs without responses retain a legacy zero for conditional reply delay and timeliness. That zero is not an observed instantaneous or late reply. The separate average review-time output averages a shared case input and cannot identify a design-specific procedural-duration effect. In the opt-in historical study, the response factor scales credibility before downstream evaluation and independently thins positive response events; all non-response design terms remain unchanged.
+Thus $F$ represents filings and $S$ those screened out. The review rate divides $\sum R$ by generated cases. Intake acceptance divides it by $\sum F$. The latter ratio can be very small even when the review rate is one. In the upstream-cost equation, filing pressure is $[\log(1+F)/\log(140)]$. Screening intensity is the average of the docket-control and archetype terms plus a mechanism adjustment, truncated to the unit interval. Current and council use $(.72+.68)/2$. Weak form uses $(.62+.36)/2-.08$.
 
-\subsection*{Compliance and Enforcement}
+\subsection*{Merits, emergency relief and invalidation}
 
-Compliance is drawn after the decision and political reaction update:
+The program selects participants, draws votes and applies panel, mechanism and cross-check rules where present. A council requires both a successful strike vote and $(r>.40\ \text{or}\ s>.56)$. Let $V$ denote the resulting strike eligibility, $v$ the final vote share and $M$ merits consideration. Ordinary reviewed cases reach the merits. In an emergency the fast procedure ends review, the panel reaches the merits only if $s>.60$, and the two other procedures reach the merits automatically.
+
+Emergency relief $G$ uses the vote share, urgency, rights threat, executive pressure $e$, configured reason-giving $g$ and a normal disturbance with standard deviation .035. In an emergency, $G=1$ when
+\[
+     v+.14u+.08r+.05e-.04g+\varepsilon\ \geq\ \tau_G.
+\]
+The four base procedure thresholds in the order above are .44, .50, .54 and .55, subject to source adjustments in the separate validation campaign. Relief and merits invalidation are distinct events.
+
+Let $W$ indicate weak form, and $H$ the dialogue condition. The latter requires an eligible weak-form or suspended remedy and $v$ at least the larger of the dialogue floor and the invalidation threshold minus .10 plus any source adjustment. Then
+\[
+ C=M\,\mathbf{1}\{V\ \text{or}\ H\},\qquad
+ \text{declaration}=CW,\qquad I=C(1-W).
+\]
+Suspension has a separate flag. For an ordinary invalidation an override can keep the law effective. For weak-form declarations effectiveness equals one minus the reply indicator. These are choices about legal effects in the simulator.
+
+The irregularity measure is zero off the emergency path. On that path it is
+\[
+ [\,ku+.26(1-M)+.18G(1-M)+J+.12e-.22g\,],
+\]
+where $J=.22s$ if $I$ or $G$, and $.12r$ otherwise. The procedure coefficients $k$ are .72, .34, .20 and .16. A separate draw gives reasons with probability
+\[
+ [\,.62g+.18\,\text{transparency}+.12M+.08sG+.03(1-G)-.18\,\mathbf{1}_{\rm fast}\,]
+\]
+subject to any preset floor. Thus the realized reasons flag cannot enter the preceding calculation. Vote disclosure and public disagreement are further draws.
+
+\subsection*{Replies, deadlines and compliance}
+
+A response requires a trigger and an eligible mechanism. In the weak-form arm every declaration qualifies, as does a case with $sr>.32$ under the mandatory-response rule. The reply indicator $L$ also requires a score plus $U_{.20}$ greater than .55. The score starts at .52 for a mandatory mechanism and .30 otherwise, adds .12 for a weak declaration and .10 for suspension, and uses mandate, accountability, transparency, government control, implementation capacity, fragmentation, time pressure, rights threat, conflict, invalidation and override. It adds .22 times scaled credibility.
+
+Credibility combines trigger clarity with government control, inverse fragmentation, implementation and civil-society capacity, transparency, mandate and the compatibility of public attitudes with the case. Conflict, partisan pressure and the product of electoral pressure and threat reduce it. After preset adjustment the intervention multiplies credibility by $f$ and uses a separate stream to retain a positive response with probability $f$, where $f=1,.5,0$. A deleted response can change later draws and the political state. The intervention tests the joint rule.
+
+The deadline is zero without a qualifying trigger. For a weak-form declaration the mandatory rule takes priority, giving $[.36-.08u-.06r+.04\,\text{transparency}]$. An additional reply to a high-threat case may have no deadline. Delay is a bounded score that increases with fragmentation, electoral pressure, conflict, ambiguity and federal tension and decreases with credibility, implementation capacity, government control and procedural discipline. A timely reply requires $L=1$, a positive deadline and delay no greater than the deadline. Its denominator includes every reply, even one with no positive deadline. Delay has no conversion to months. In the UK validation preset the model multiplies credibility by .64, adds .25 to the response score and lowers the dialogue threshold and floor. The main weak-form experiment uses no UK adjustment.
+
+The conflict, rights, responsiveness, stability and legitimacy calculations precede the compliance draw. With $P$ legitimacy, $N$ the previous compliance norm, $B$ implementation capacity, $D$ independence, $K$ current constitutional conflict, $Z$ earlier legislative conflict, $Q$ court-curbing pressure, $T$ state--federal tension, $X$ intercourt conflict and $O$ override, the propensity before reply adjustment is
 \[
 \begin{aligned}
-\Pr(\text{comply}_i)={}&b_0+b_1\text{legitimacy}_i
-+b_2\text{implementation}_w+b_3\text{independence}_d\\
-&-b_4\text{conflict}_t-b_5e_i-b_6\text{emergency-irregularity}_i.
+ p=[\,&.46+.24P+.22N+.10B+.06D-.18K-.12Z-.10Q\\
+     &-.04T-.05X-.08G(1-I)-.10O-.08e\,].
 \end{aligned}
 \]
-The simulator separately records executive implementation, agency nonacquiescence, legislative reenactment, local-government compliance, defiance, workaround behavior, and repeated litigation. These channels prevent a high rights-protection score from being treated as automatically implemented law.
+For a timely reply I use $[p+.05]$, for any other reply $[p-.05]$, and otherwise $p$. The program draws compliance at this probability and separately evaluates defiance, workaround, repeat litigation, executive implementation, agency action, reenactment and local compliance. The democratic-constitutionalism composite uses the propensity. The reported compliance rate counts realized events. Reaction updates can affect subsequent cases.
 
-\subsection*{Composite Measures}
+\subsection*{Earlier campaign display score}
 
-The principal composite is democratic constitutionalism:
-\[
-\begin{aligned}
-DC_i ={}& .11\,LS_i + .18\,RP_i + .12\,LG_i + .15\,DR_i + .09\,CP_i
-+ .08(1-CC_i) + .07(1-VR_i) \\
-&+ .05\,TF_i + .03(1-PC_i) + .03\,LC_i + .03\,CA_i
-+ .03(1-GR_i) + .03\,IC_i.
-\end{aligned}
-\]
-Here $LS$ is legal stability, $RP$ rights protection, $LG$ the modeled public-legitimacy proxy, $DR$ democratic responsiveness, $CP$ compliance, $CC$ the constitutional-conflict index, $VR$ veto-relocation risk, $TF$ transplant feasibility, $PC$ political-culture sensitivity, $LC$ legislative-response credibility, $CA$ case-selection access, $GR$ government repeat-player advantage, and $IC$ implementation capacity. The directional score shown in campaign tables is an unweighted display average after reversing lower-is-better metrics. It is not a fitted welfare function.
+I take the unweighted mean of 18 positively oriented measures and 17 inverted measures. The first set comprises legal stability, rights protection, modeled public legitimacy, democratic responsiveness, legislative-response credibility, timely response, case-selection access, implementation capacity, democratic constitutionalism, independence--accountability balance, compliance, executive implementation, local-government compliance, emergency reason-giving, vote disclosure, transplant feasibility, legislative response and rights-impact statements.
 
-\subsection*{Uncertainty and Calibration}
-
-Campaign uncertainty bands use a cluster bootstrap over run-level outputs. They measure run-block simulation variation inside the specified model, not uncertainty about model specification, variable construction, weight choice, country mapping, or normative theory. Source-range checks compare simulated columns to source-backed calibration rows only when a row has a public URL, nonzero denominator, construction note, and direct simulator analogue. Context rows, public-trust proxies, normalized cost estimates, and unverified source candidates remain visible in the supplement but are excluded from fit counts.
+The inverted set comprises partisan alignment, emergency irregularity, invalidation per reviewed case, emergency relief, invalidation per merits case, constitutional conflict, government repeat-player advantage, veto risk, political-culture sensitivity, defiance, workarounds, agency nonacquiescence, legislative reenactment, emergency public disagreement, reply delay, administrative load and total cost. Each enters as $1-x$. I preserve the zero conventions of the earlier exports. A point of this display score has no independent welfare interpretation.
