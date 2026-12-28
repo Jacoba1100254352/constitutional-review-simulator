@@ -5,12 +5,11 @@ Use this checklist before uploading to Editorial Manager.
 ## Main Manuscript
 
 - Main manuscript is anonymous and uses `Anonymous Author`.
-- Main manuscript uses the Cambridge `cup-journal` interface.
-- If submitting editable LaTeX source rather than review PDF only, local
-  `paper/cup-journal.cls` shim has been replaced with the official Cambridge
-  template bundle or intentionally retained with editor approval and the
-  `paper/TEMPLATE-SHIM-NOTICE.md` disclosure.
-- Article type is `research-article`.
+- Both editable files use standard LaTeX, with no private class dependency.
+  Build both from a fresh extraction using [these commands](TEMPLATE-SHIM-NOTICE.md).
+- Select Research Article in the submission portal.
+- Supply an author title page separately, including corresponding author ORCID,
+  affiliations and confirmed competing interests for all authors.
 - Text is below JLC's 10,000-word ceiling unless extra length is justified.
 - Tables and figures appear near first reference rather than at the end.
 - Rendered figure/table placement has been audited for excessive float-driven

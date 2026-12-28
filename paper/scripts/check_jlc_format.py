@@ -272,8 +272,11 @@ def main() -> None:
     validation_miss_table = VALIDATION_MISS_TABLE.read_text(encoding="utf-8") if VALIDATION_MISS_TABLE.exists() else ""
     weight_robustness_table = WEIGHT_ROBUSTNESS_TABLE.read_text(encoding="utf-8") if WEIGHT_ROBUSTNESS_TABLE.exists() else ""
 
-    if r"\documentclass[" not in tex or "]{cup-journal}" not in tex:
-        fail("manuscript source should keep the cup-journal document-class interface.")
+    for path in (MAIN_TEX, SUPPLEMENT_TEX):
+        if r"\documentclass[11pt]{article}" not in path.read_text(encoding="utf-8"):
+            fail(f"{path.name} must build with the standard LaTeX article class.")
+    if (PAPER_DIR / "cup-journal.cls").exists():
+        fail("A local publisher class could shadow the official template.")
 
     if r"\author{Anonymous Author}" not in tex:
         fail("manuscript source should remain anonymous for review.")

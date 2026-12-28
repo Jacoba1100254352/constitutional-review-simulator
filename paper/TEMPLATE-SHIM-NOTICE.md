@@ -1,21 +1,23 @@
-# Local Template Shim Notice
+# Editable LaTeX for anonymous review
 
-`paper/cup-journal.cls` is a local compatibility shim used only so the
-anonymous review manuscript and supplementary appendix can be rebuilt on this
-machine.
+Both files now use the standard LaTeX `article` class. The local class
+that previously used the Cambridge class name has been removed. The
+[Journal of Law and Courts preparation rules](https://www.cambridge.org/core/journals/journal-of-law-and-courts/information/author-instructions/preparing-your-materials)
+(checked 28 December 2026 UTC, Preparation of Copy and Overleaf) accept
+anonymous LaTeX, PDF or Word files and offer an optional Overleaf template.
+These files use the ordinary LaTeX submission route.
 
-It is not the official Cambridge University Press template bundle. Cambridge's
-Journal of Law and Courts preparation instructions point LaTeX authors to the
-Cambridge small-template Overleaf package. As reviewed on May 9--10, 2026, the
-official Overleaf template page identifies the template as "Cambridge Small
-Template Class File," lists Journal of Law and Courts among the supported
-journals, and uses the `cup-journal` class interface. The official class is not
-installed in the local TeX environment; `kpsewhich cup-journal.cls` resolves no
-official publisher file unless this repository's local shim is on the build
-path.
+Extract the editable ZIP in an empty directory. With TeX Live including
+latexmk, pdfLaTeX, Latin Modern, NATbib, microtype and standard table
+packages, run the following from the extraction root. All generated
+figure and table inputs and the formatted bibliography are included.
 
-https://www.overleaf.com/latex/templates/cambridge-small-template-class-file/tcfpmdpjdybn
+```sh
+cd paper
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build constitutional-review-design-stress-test.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build supplementary-appendix.tex
+```
 
-For PDF-only review submission, the shim is a reproducibility aid. For final
-editable source submission, replace it with the official Cambridge template
-files exported from Overleaf or obtain editor approval to keep the local shim.
+For an accepted article, supply the author information, confirmed disclosures
+and repository footnote in the final editable version, subject to any specific
+production instructions. Keep the anonymous review copy separate.

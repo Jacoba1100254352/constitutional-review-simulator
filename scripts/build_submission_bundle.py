@@ -116,6 +116,10 @@ def refresh_pdfs() -> None:
 
 def should_include(path: Path) -> bool:
     relative = path.relative_to(ROOT)
+    # The UK event history has its own protocol, data and replication package.
+    if any(part.startswith(("uk-declaration-", "uk_declaration_", "check_uk_declaration_",
+                            "test_uk_declaration_", "build_uk_declaration_")) for part in relative.parts):
+        return False
     if any(part in EXCLUDED_PARTS for part in relative.parts):
         return False
     if relative.name in EXCLUDED_NAMES:
@@ -242,9 +246,8 @@ Files:
 - `anonymous-manuscript.pdf`: main manuscript for anonymous review.
 - `supplementary-appendix.pdf`: compact technical appendix for review.
 - `source-files.zip`: editable LaTeX source for the manuscript and appendix.
-  It includes a local `cup-journal.cls` compatibility shim for reproducible
-  review builds plus `TEMPLATE-SHIM-NOTICE.md`; it is not represented as the
-  official Cambridge production template bundle.
+  Both documents use the standard article class. See `TEMPLATE-SHIM-NOTICE.md`
+  in the paper directory for the standalone build.
 - `replication-package.zip`: Java source, configuration, calibration source observations, court-profile index and benchmark cards, empirical platform coverage/readiness/source-gap/candidate-verification/source-acquisition/source-promotion reports, compact aggregate reports, provenance manifests, and reproduction commands.
 - `excluded-large-artifacts.txt`: raw case-level, object-level, historical shared-docket/segment, and interval outputs omitted from the review ZIP to keep the upload practical; regenerate with the listed `make` commands.
 - `jlc-review-bundle.zip`: single upload bundle containing the PDFs and the two ZIP archives.
@@ -321,7 +324,6 @@ def main() -> None:
         ROOT / "paper" / MANUSCRIPT_TEX_NAME,
         ROOT / "paper" / "supplementary-appendix.tex",
         ROOT / "paper" / "model-appendix.tex",
-        ROOT / "paper" / "cup-journal.cls",
         ROOT / "paper" / "TEMPLATE-SHIM-NOTICE.md",
         ROOT / "paper" / "README.md",
         ROOT / "paper" / "jlc-submission-checklist.md",

@@ -1,14 +1,15 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Journal of Law and Courts target manuscript.
-% Official Cambridge/Overleaf small-template source uses cup-journal.
-% JLC author instructions: anonymous review, Chicago author-date citations,
-% tables/figures near first reference, and replication materials at acceptance.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\documentclass[
-  journal=small,
-  manuscript=research-article,
-  year=2026
-]{cup-journal}
+% Anonymous research article for the Journal of Law and Courts.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
 
 \usepackage{amsmath}
 \usepackage[nopatch]{microtype}
@@ -19,7 +20,7 @@
 \usepackage[authoryear,round]{natbib}
 \usepackage{url}
 \usepackage{xcolor}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,pdflang={en-US},pdfauthor={},pdfdisplaydoctitle,pdfusetitle]{hyperref}
 
 \makeatletter
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -44,10 +45,8 @@
 \title{Stress-Testing Constitutional Review Design Bundles: A Comparative Simulation Framework}
 
 \author{Anonymous Author}
-\affiliation{Affiliation withheld for review}
 \date{}
 
-\keywords{constitutional review, judicial politics, comparative courts, institutional design, simulation}
 
 \begin{document}
 \maketitle
@@ -55,6 +54,8 @@
 \begin{abstract}
 This article introduces a simulation framework for stress-testing constitutional-review design bundles under shared generated dockets. It compares how appointment, tenure, emergency procedure, screening, legislative response, compliance, and cost shape rights protection, democratic responsiveness, and veto-relocation risk. A frozen test of 66 Supreme Court Database disputes from the 2025 term finds no clear conditional Brier-score advantage for a training-only empirical docket profile over the fixed generator. A paired study of four forecast profiles, thirteen contexts, and eight base or modified designs then qualifies three institutional claims. Reasoned emergency review lowers modeled irregularity, but the shared review-time input cannot identify a procedural-duration effect. Council upstream-cost differences remain below the practical threshold. Disabling legislative response weakens some weak-form outcomes but leaves other modeled advantages intact. These are findings about measurement and model dependence, not identified reform effects. Historical anchoring concerns docket composition only; source-range checks, conditional Monte Carlo intervals, structural sensitivity, and illustrative normative preferences remain separate evidence layers. The contribution is an auditable account of which conclusions the model supports, weakens, or cannot measure, rather than a ranking of real courts.
 \end{abstract}
+
+\noindent\textbf{Keywords} constitutional review, judicial politics, comparative courts, institutional design, simulation
 
 \section{Introduction}
 

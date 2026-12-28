@@ -24,6 +24,16 @@ class HistoricalBundleMeasurementTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertTrue(should_include(ROOT / name))
 
+    def test_companion_study_is_separate(self):
+        for name in ("data/uk-declaration-remedy/events.csv",
+                     "docs/uk-declaration-remedy-protocol.md",
+                     "scripts/uk_declaration_snapshots.py",
+                     "scripts/check_uk_declaration_register.py",
+                     "scripts/test_uk_declaration_analysis.py",
+                     "reports/uk-declaration-remedy/assessment.csv"):
+            with self.subTest(name=name):
+                self.assertFalse(should_include(ROOT / name))
+
     def test_download_cache_and_large_raw_exports_are_excluded(self):
         for name in ("data/historical/source-cache/SCDB_2026_01.zip",
                      "reports/constitutional-review-historical-robustness-v1-cases.csv.gz",

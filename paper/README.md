@@ -102,37 +102,11 @@ ordinary 10,000-word ceiling.
 
 ## Submission Format
 
-JLC is published by Cambridge University Press. Cambridge's JLC preparation
-instructions point LaTeX authors to the Cambridge small-template Overleaf
-package. The official Overleaf template page, reviewed on May 9, 2026, lists
-Journal of Law and Courts among the supported journals and uses the
-`cup-journal` document-class interface. The manuscript therefore keeps that
-interface in `constitutional-review-design-stress-test.tex`:
-
-```tex
-\documentclass[
-  journal=small,
-  manuscript=research-article,
-  year=2026
-]{cup-journal}
-```
-
-The repository includes `paper/cup-journal.cls` as a local compatibility shim
-because the official Cambridge class is not installed in the local TeX
-environment; `kpsewhich cup-journal.cls` resolves no official class unless the
-local shim is on the build path. This is acceptable for local drafting and
-review-PDF production, but it should not be treated as the publisher template
-bundle. Before final LaTeX-source submission, replace the shim with the official
-Cambridge Overleaf template files exported from Overleaf if Editorial Manager or
-Cambridge requires exact production source. `paper/TEMPLATE-SHIM-NOTICE.md` is
-included in the source ZIP so this distinction remains visible to editors or
-reviewers. The
-official template uses
-`biblatex` with Chicago style; the local
-build keeps `natbib` citation commands because `biblatex`/`biber` are not
-installed in the local TeX environment. The printed reference items are generated
-from `paper/references.bib` during `make paper-check` so the manuscript source
-and BibTeX metadata do not drift silently.
+The [journal instructions](https://www.cambridge.org/core/journals/journal-of-law-and-courts/information/author-instructions/preparing-your-materials)
+allow anonymous LaTeX. Both documents use the standard article class.
+See [editable source](TEMPLATE-SHIM-NOTICE.md) for the class change and
+rebuild commands. The reference list is generated from `references.bib`.
+The printed citations use author-date `natbib` commands.
 
 Relevant venue-format constraints now reflected in the manuscript:
 
