@@ -8,6 +8,8 @@
  pdfsubject={Declarations under section 4 of the Human Rights Act 1998},
  pdfauthor={Anonymous Author}]{hyperref}
 \input{glyphtounicode}\pdfgentounicode=1
+% Suppress the working-directory-dependent identifier in the PDF trailer.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Declarations under the Human Rights Act}
 \fancyhead[R]{\small Research note\quad\thepage}

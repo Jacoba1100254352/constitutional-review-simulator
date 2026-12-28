@@ -43,3 +43,6 @@ credentials.local.*
 *.mobileprovision
 id_rsa
 id_ed25519
+
+# Private author materials and local review copies survive a build cleanup.
+/review-local/
