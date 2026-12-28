@@ -64,6 +64,47 @@ class HistoricalBundleMeasurementTests(unittest.TestCase):
                     else:
                         bundle.validate_zip(path)
 
+    def test_projection_only_rewrites_revision_links_and_dependent_hashes(self):
+        checkpoint = b"a1b2c3d" + b"0" * 33
+        original = b'{"baselineRevision": "' + checkpoint + b'", "score": 0.002}'
+        lock = bundle.digest(original).encode()
+        log = "docs/historical-benchmark-execution-log.md"
+        sources = {
+            log: b"Checkpoint " + bytes([96]) + checkpoint[:7] + bytes([96]),
+            "protocol.json": original, "lock.json": lock,
+            "parent.json": bundle.digest(lock).encode(), "unchanged.json": b'{"score": 0.002}',
+        }
+        updates = bundle.anonymize_metadata(sources)
+        self.assertNotIn("unchanged.json", updates)
+        self.assertEqual(sources["protocol.json"], original)
+        self.assertIn(b"review-revision-01", updates[log])
+        self.assertEqual(updates["protocol.json"], original.replace(checkpoint, b"review-revision-01"))
+        self.assertEqual(updates["lock.json"], bundle.digest(updates["protocol.json"]).encode())
+        self.assertEqual(updates["parent.json"], bundle.digest(updates["lock.json"]).encode())
+        self.assertEqual(bundle.anonymize_metadata(sources | updates), {})
+
+    def test_sensitive_paths_are_rejected_even_if_ignored_in_checkout(self):
+        for name in ("data/.envrc", "scripts/.npmrc", "docs/client.p12", "reports/access.key",
+                     "paper/results.zip", "data/credentials.local.backup", "scripts/.netrc",
+                     "config/.env.local", "data/.direnv/file", "docs-extra/private.txt"):
+            self.assertFalse(should_include(ROOT / name), name)
+
+    def test_archive_checksums_fail_on_mutation(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            archive, file = root / "review.zip", root / "test.txt"
+            file.write_bytes(b"original")
+            with patch.object(bundle, "ROOT", root):
+                bundle.write_zip(archive, [file])
+            with zipfile.ZipFile(archive) as z:
+                bundle.check_checksums(z)
+                old = z.read("SHA256SUMS")
+            with zipfile.ZipFile(archive, "w") as z:
+                z.writestr("SHA256SUMS", old)
+                z.writestr("test.txt", b"modified")
+            with zipfile.ZipFile(archive) as z, self.assertRaisesRegex(ValueError, "checksum mismatch"):
+                bundle.check_checksums(z)
+
     def test_marker_split_across_read_chunks_is_detected(self):
         self.assertTrue(bundle.contains_marker(io.BytesIO(b"aaaa-private-identity-fixture-bbbb"), [b"private-identity-fixture"], 8))
         self.assertFalse(bundle.contains_marker(io.BytesIO(b"public fixture"), [b"private-identity-fixture"], 8))

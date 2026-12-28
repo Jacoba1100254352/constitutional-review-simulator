@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
+import json
+import re
 import shutil
 import subprocess
 import zipfile
@@ -115,18 +118,26 @@ def refresh_pdfs() -> None:
     shutil.copy2(SUPPLEMENT_PDF, PAPER_DIR / "supplementary-appendix.pdf")
 
 
-def should_include(path: Path) -> bool:
-    relative = path.relative_to(ROOT)
+def excluded_path(relative: Path) -> bool:
     # The UK event history has its own protocol, data and replication package.
     if any(part.startswith(("uk-declaration-", "uk_declaration_", "check_uk_declaration_",
                             "test_uk_declaration_", "build_uk_declaration_")) for part in relative.parts):
-        return False
+        return True
     if any(part in EXCLUDED_PARTS for part in relative.parts):
-        return False
+        return True
     if relative.name in EXCLUDED_NAMES:
-        return False
-    if any(part == ".env" or part.startswith(".env.") or part in {".secrets", ".direnv", "credentials.local"}
+        return True
+    if any(part == ".env" or part.startswith((".env.", "credentials.local.")) or part in {".secrets", ".direnv", ".envrc", ".netrc", ".pypirc", ".npmrc", "credentials.local"}
            for part in relative.parts):
+        return True
+    return relative.is_absolute() or ".." in relative.parts or relative.suffix.lower() in {
+        ".pem", ".key", ".keystore", ".p8", ".p12", ".pfx", ".jks", ".mobileprovision", ".zip"
+    }
+
+
+def should_include(path: Path) -> bool:
+    relative = path.relative_to(ROOT)
+    if excluded_path(relative) or path.is_symlink():
         return False
     if (
             relative.parts
@@ -134,24 +145,125 @@ def should_include(path: Path) -> bool:
             and any(relative.name.endswith(suffix) for suffix in REVIEW_REPLICATION_EXCLUDED_REPORT_SUFFIXES)
     ):
         return False
-    if any(str(relative).startswith(prefix) for prefix in REPLICATION_PREFIXES):
+    if relative.parts[0] in REPLICATION_PREFIXES:
         return not any(str(relative).endswith(suffix) for suffix in EXCLUDED_SUFFIXES)
     return False
 
 
-def write_zip(path: Path, files: list[Path], *, flatten: bool = False) -> None:
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def anonymize_metadata(original: dict[str, bytes]) -> dict[str, bytes]:
+    """Project the provenance graph onto anonymous revision names in memory only.
+
+    The execution log is the ledger of public Git IDs. Keep all links between
+    checkpoints and substitute only their IDs and dependent SHA-256 references.
+    Leave numbers, dates, source data, executable code and statistics intact.
+    """
+    log = original.get("docs/historical-benchmark-execution-log.md", b"")
+    tick = bytes([96])
+    revision = re.compile(tick + rb"([0-9a-f]{40}|[0-9a-f]{7})" + tick)
+    labels = {}
+    for value in revision.findall(log):
+        labels.setdefault(value[:7], f"review-revision-{len(labels)+1:02}".encode())
+    for name, data in original.items():
+        if name.startswith("docs/historical-benchmark-") and name.endswith(".md"):
+            for value in revision.findall(data):
+                labels.setdefault(value[:7], f"review-revision-{len(labels)+1:02}".encode())
+
+    def substitute(match: re.Match) -> bytes:
+        value = match[1]
+        if value[:7] not in labels:
+            raise ValueError("unrecognized historical revision in review metadata")
+        return match[0].replace(value, labels[value[:7]])
+
+    transformed = dict(original)
+    field = re.compile(rb'"(?:baseline|acquisition)Revision"\s*:\s*"([a-f0-9]{40})"')
+    for name, data in original.items():
+        if name.endswith(".json"):
+            transformed[name] = field.sub(substitute, data)
+        elif name.startswith("docs/historical-benchmark-") and name.endswith(".md"):
+            transformed[name] = revision.sub(substitute, data)
+
+    # Resolve dependencies to a fixed point, each time starting from the
+    # projected text rather than treating a provisional hash as an input.
+    sha = re.compile(rb"(?<![a-f0-9])[a-f0-9]{64}(?![a-f0-9])")
+    direct = transformed.copy()
+    for _ in range(len(original) + 1):
+        replacements = {digest(original[n]).encode(): digest(data).encode()
+                        for n, data in transformed.items() if original[n] != data}
+        updated = {n: sha.sub(lambda m: replacements.get(m[0], m[0]), data)
+                   for n, data in direct.items()}
+        if updated == transformed:
+            break
+        transformed = updated
+    else:
+        raise ValueError("cyclic review provenance")
+    return {name: value for name, value in transformed.items() if value != original[name]}
+
+
+def review_files(files: list[Path]) -> dict[str, bytes]:
+    metadata = {p.relative_to(ROOT).as_posix(): p.read_bytes() for p in files
+                if p.suffix in {".md", ".json"}}
+    updates = anonymize_metadata(metadata)
+    marker = ROOT / "review-provenance.json"
+    if not updates and marker.is_file():
+        previous = json.loads(marker.read_text())
+        for name, record in previous["files"].items():
+            if name not in metadata or digest(metadata[name]) != record["reviewSha256"]:
+                raise ValueError(f"changed projected metadata: {name}")
+        updates[marker.name] = marker.read_bytes()
+    elif updates:
+        provenance = {
+            "scope": "Anonymous copies replace Git IDs with checkpoint labels and update dependent hashes. "
+                     "Original source hashes below identify unredacted records, not a new forecast freeze. "
+                     "Source data, dates, computations and estimates are unchanged.",
+            "files": {n: {"originalSha256": digest(metadata[n]), "reviewSha256": digest(v)}
+                      for n, v in updates.items()},
+        }
+        updates[marker.name] = (json.dumps(provenance, indent=2, sort_keys=True) + "\n").encode()
+    return updates
+
+
+def write_zip(path: Path, files: list[Path], *, flatten: bool = False,
+              replacements: dict[str, bytes] | None = None) -> None:
+    contents = {p.name if flatten else p.relative_to(ROOT).as_posix(): p for p in files}
+    if len(contents) != len(files) or any(not p.is_file() or p.is_symlink() for p in files):
+        raise ValueError("missing, duplicate or linked archive input")
+    replacements = replacements or {}
+    hashes = []
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        for file_path in files:
-            archive_name = file_path.name if flatten else file_path.relative_to(ROOT)
-            archive.write(file_path, archive_name)
+        def add(name: str, data: bytes) -> None:
+            entry = zipfile.ZipInfo(name, (2000, 1, 1, 0, 0, 0))
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED)
+        for name in sorted(contents.keys() | replacements.keys()):
+            data = replacements[name] if name in replacements else contents[name].read_bytes()
+            add(name, data)
+            hashes.append(f"{digest(data)}  {name}\n")
+        add("SHA256SUMS", "".join(hashes).encode())
+
+
+def check_checksums(archive: zipfile.ZipFile) -> None:
+    names = archive.namelist()
+    if len(names) != len(set(names)) or "SHA256SUMS" not in names:
+        raise ValueError("missing checksum file or duplicate ZIP members")
+    expected = "".join(f"{digest(archive.read(name))}  {name}\n"
+                       for name in sorted(names) if name != "SHA256SUMS")
+    if archive.read("SHA256SUMS") != expected.encode():
+        raise ValueError("archive checksum mismatch")
 
 
 def leak_markers() -> list[bytes]:
     home = Path.home()
     candidates = [
         "/" + "Users" + "/",
-        home.as_posix(),
-        home.name,
+        "/" + "home" + "/",
+        "/" + "Volumes" + "/",
+        "/" + "var" + "/folders/",
+        home.as_posix() if len(home.parts) > 2 else "",
+        home.name if len(home.name) >= 9 and home.name not in {"administrator", "codespace"} else "",
         "git@" + "github.com",
     ]
     return [candidate.encode("utf-8") for candidate in candidates if candidate]
@@ -163,15 +275,11 @@ def validate_zip(path: Path) -> None:
     markers = leak_markers()
     with zipfile.ZipFile(path) as archive:
         for name in archive.namelist():
-            parts = Path(name).parts
             if (
-                    any(part in EXCLUDED_PARTS for part in parts)
-                    or Path(name).name in EXCLUDED_NAMES
+                    excluded_path(Path(name))
                     or any(name.endswith(suffix) for suffix in EXCLUDED_SUFFIXES)
             ):
                 bad_names.append(name)
-                continue
-            if name.endswith(".zip"):
                 continue
             with archive.open(name) as compressed:
                 if name.endswith(".gz"):
@@ -210,8 +318,10 @@ def validate_review_bundle(path: Path) -> None:
         "replication-package.zip",
         "excluded-large-artifacts.txt",
         "README.md",
+        "SHA256SUMS",
     }
     with zipfile.ZipFile(path) as archive:
+        check_checksums(archive)
         names = set(archive.namelist())
     if names != expected:
         missing = sorted(expected - names)
@@ -238,59 +348,64 @@ def excluded_large_artifacts() -> list[Path]:
 def write_readme() -> Path:
     readme = SUBMISSION_DIR / "README.md"
     readme.write_text(
-        """# Journal of Law and Courts Review Bundle
+        """# What Counts as an Institutional Advantage in Constitutional Review?
 
-This directory was generated by `make submission-bundle`.
+Read `anonymous-manuscript.pdf` with `supplementary-appendix.pdf`.
+`source-files.zip` contains both editable documents. For a stand-alone
+typesetting check extract that ZIP and follow `paper/TEMPLATE-SHIM-NOTICE.md`.
+The LaTeX article class is standard. No journal class or network is required.
 
-Files:
+## Independent reproduction
 
-- `anonymous-manuscript.pdf`: main manuscript for anonymous review.
-- `supplementary-appendix.pdf`: compact technical appendix for review.
-- `source-files.zip`: editable LaTeX source for the manuscript and appendix.
-  Both documents use the standard article class. See `TEMPLATE-SHIM-NOTICE.md`
-  in the paper directory for the standalone build.
-- `replication-package.zip`: Java source, configuration, calibration source observations, court-profile index and benchmark cards, empirical platform coverage/readiness/source-gap/candidate-verification/source-acquisition/source-promotion reports, compact aggregate reports, provenance manifests, and reproduction commands.
-- `excluded-large-artifacts.txt`: raw case-level, object-level, historical shared-docket/segment, and interval outputs omitted from the review ZIP to keep the upload practical; regenerate with the listed `make` commands.
-- `jlc-review-bundle.zip`: single upload bundle containing the PDFs and the two ZIP archives.
+Extract `replication-package.zip` into a different empty directory.
+Each archive includes `SHA256SUMS`. From the replication root run
 
-The archive is intended for anonymous review. Repository metadata, IDE files, build directories, and local machine paths are excluded.
+```sh
+shasum -a 256 -c SHA256SUMS
+make ci
+make historical-replication
+make historical-scores-check historical-analysis-check historical-analysis-validation-check paper-historical-check
+make paper-pdf-check
+make submission-bundle
+```
 
-## Reproduction order
+Use Make, a JDK supporting release 21, Python 3.11 or later (standard library),
+TeX Live including latexmk and pdfLaTeX, Poppler and ImageMagick with PDF support.
+For matched runtime strings use OpenJDK 25. The original benchmark used
+Python 3.14.7 and the December reproduction used 3.15.3. Allow several GB of
+free space. Run serially. All commands above run offline.
 
-Prerequisites: a JDK supporting release-21 compilation, Python 3.11 or later
-(standard library only), Make, latexmk/pdfLaTeX, Poppler, and ImageMagick with
-PDF support. The recorded historical run used OpenJDK 25 and Python 3.14.7;
-these are the verified runtime versions for exact-byte comparisons. A different
-Java runtime also changes the runtime identity stored in the study manifest.
+`make ci` checks the supplied historical evidence, regenerates the earlier
+campaigns including validation cases and intervals, audits comparative
+denominators and builds both documents. Individual paper targets assume the
+campaign intervals have already been regenerated. `make historical-replication`
+also reruns the complete 6,240-docket study, raw audit and statistical analysis.
+`excluded-large-artifacts.txt` lists large local campaign and historical
+outputs omitted from the ZIP. Compare estimates, data and rendered pages.
+PDF timestamps and runtime identification can differ.
 
-Extract `replication-package.zip` and run `make ci` from its root to regenerate
-the omitted original-campaign raw and interval outputs before rebuilding manuscript tables and
-PDFs. Running `make paper` or `make paper-check` before regenerating campaign
-intervals will encounter intentionally omitted inputs.
+## Evidence and scope
 
-The historical benchmark retains its protocol, train-only forecasts, minimal
-source-hashed data derivatives and immutable first evaluation. The original
-download cache is excluded. `make historical-scores-check` verifies the frozen
-test offline. For the full original-field revision audit, run
-`make historical-sources historical-benchmark-check`; this reacquires only
-the pinned public releases and verifies their original hashes. Do not rerun
-the original acquisition or forecast-freeze commands after the test was opened.
-
-`make historical-replication` regenerates the registered institutional grid,
-independently audits its raw cases and objects, and rebuilds and validates
-the paired and normative-weight analyses.
-`make historical-study-check` verifies the retained aggregate/stream evidence
-without large raw exports. `make historical-analysis-check
-historical-analysis-validation-check` verifies the retained statistical
-analysis. These retained-output checks also run in `make ci`; full historical
-regeneration is a separate, longer operation. The manuscript and supplementary
-historical tables are generated from this evidence, not refitted models.
-See the execution record for completed gates and remaining milestone work.
-
-For a lighter review build using the supplied tables and figures, change into
-`paper/` and run `latexmk -pdf -outdir=build constitutional-review-design-stress-test.tex`
-and `latexmk -pdf -outdir=build supplementary-appendix.tex`. This compiles the
-included manuscript sources without rerunning the simulations.
+- Start with `docs/comparative-claims.csv`, `docs/comparative-search-log.md`
+  and `docs/comparative-measurement-addendum.md`. The addendum identifies
+  post-estimate checks. The main text and appendix retain the initial results.
+- `config/historical-benchmark/` records seeds, the protocol, fitted forecasts,
+  locks and contrasts. See the exposure record and execution log in `docs/`.
+  Preserve the first evaluation. Do not run acquisition or freeze targets
+  intended for the original sequence.
+- `data/historical/source-registry.json` lists source versions, URLs and
+  hashes. The distributor's originals remain outside the archive. The
+  optional all-field revision audit requires both pinned SCDB ZIPs.
+  See `data/historical/README.md` if automated downloads are unavailable.
+  Then run `make historical-sources historical-benchmark-check`.
+- `review-provenance.json` documents anonymization. Review labels replace
+  public Git revisions and referring digests are updated consistently.
+  Original and review checksums identify every affected file. Dates,
+  observations, training, forecasts, results and code are unchanged.
+  These labels preserve ordering evidence within the record. They do not
+  independently timestamp the freeze.
+- The article and its supporting analysis stand on their own. No companion
+  event history or additional simulator is needed to reproduce them.
 """,
         encoding="utf-8",
     )
@@ -312,9 +427,7 @@ def main() -> None:
         print("PDF refresh check passed.")
         return
 
-    if SUBMISSION_DIR.exists():
-        shutil.rmtree(SUBMISSION_DIR)
-    SUBMISSION_DIR.mkdir(parents=True)
+    SUBMISSION_DIR.mkdir(parents=True, exist_ok=True)
 
     manuscript_target = SUBMISSION_DIR / "anonymous-manuscript.pdf"
     supplement_target = SUBMISSION_DIR / "supplementary-appendix.pdf"
@@ -328,6 +441,7 @@ def main() -> None:
         ROOT / "paper" / "TEMPLATE-SHIM-NOTICE.md",
         ROOT / "paper" / "README.md",
         ROOT / "paper" / "jlc-submission-checklist.md",
+        ROOT / "paper" / "figure-placement-audit.md",
         *sorted((ROOT / "paper" / "figures").glob("*.tex")),
         *sorted((ROOT / "paper" / "tables").glob("*.tex")),
         *sorted((ROOT / "paper" / "scripts").glob("*.py")),
@@ -335,12 +449,18 @@ def main() -> None:
         ROOT / "paper" / "accessibility-descriptions.md",
     ]
     source_zip = SUBMISSION_DIR / "source-files.zip"
-    write_zip(source_zip, [path for path in source_files if path.exists()])
+    files = replication_files()
+    replacements = review_files(files)
+    source_names = {p.relative_to(ROOT).as_posix() for p in source_files}
+    write_zip(source_zip, source_files, replacements={n: data for n, data in replacements.items() if n in source_names})
     validate_zip(source_zip)
 
     replication_zip = SUBMISSION_DIR / "replication-package.zip"
-    write_zip(replication_zip, replication_files())
+    write_zip(replication_zip, files, replacements=replacements)
     validate_zip(replication_zip)
+    for path in [replication_zip, source_zip]:
+        with zipfile.ZipFile(path) as archive:
+            check_checksums(archive)
 
     readme = write_readme()
     excluded_artifacts = SUBMISSION_DIR / "excluded-large-artifacts.txt"
@@ -369,6 +489,9 @@ def main() -> None:
     )
     validate_review_bundle(bundle_zip)
 
+    (SUBMISSION_DIR / "SHA256SUMS").write_text("".join(
+        f"{digest(p.read_bytes())}  {p.name}\n" for p in sorted([
+            manuscript_target, supplement_target, source_zip, replication_zip, readme, excluded_artifacts, bundle_zip])))
     manifest = SUBMISSION_DIR / "manifest.txt"
     manifest.write_text(
         "\n".join(
@@ -379,6 +502,7 @@ def main() -> None:
                 "replication-package.zip",
                 "excluded-large-artifacts.txt",
                 "jlc-review-bundle.zip",
+                "SHA256SUMS",
                 "README.md",
                 "",
             ]

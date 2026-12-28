@@ -4,6 +4,17 @@ This is a dependency-free Java simulator for stress-testing supreme-court and co
 
 The model is built for comparative institutional design stress testing. Given stated rules, weights, dockets, political-culture assumptions, and scoring profiles, it exposes tradeoffs such as veto-relocation risk, cost, compliance, and rights-sensitive access. It keeps the same working style as the legislative simulator: named scenarios, randomized worlds, campaign sweeps, metrics with explicit directions, CSV/Markdown reports, and provenance manifests.
 
+## Comparative article
+
+[What Counts as an Institutional Advantage in Constitutional Review?](paper/README.md)
+connects the frozen test of incoming docket categories to the denominators for
+institutional outcomes. Follow-up has more invalidations per reviewed case
+and fewer per merits decision in 47 of 52 simulated settings. The
+[claim table](docs/comparative-claims.csv), [exploratory audit](docs/comparative-measurement-addendum.md)
+and [comparison log](docs/comparative-search-log.md) separate this result from
+the original predictions, interventions and validation checks. The model
+supplies no independent estimate of court speed.
+
 ## Historical Benchmark and Robustness v1
 
 This milestone is complete. Its [completion audit](docs/historical-benchmark-completion-audit.md)
@@ -194,7 +205,7 @@ Run tests:
 make test
 ```
 
-Build the starter LaTeX paper and supplementary appendix:
+Build the LaTeX paper and supplementary appendix:
 
 ```sh
 make paper

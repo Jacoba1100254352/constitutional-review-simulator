@@ -77,3 +77,18 @@ report, including the original full-field revision audit, and fails on drift.
 cannot replace a divergent first evaluation. Use that command only for intended
 report refreshes. Neither reproduction path refits using the test release or
 substitutes revised historical observations for the old training records.
+
+## Original archives when direct links fail
+
+The distributor can return HTTP 403 to automated requests. Obtain the
+citation-centered CSV ZIP for each pinned vintage from the
+[2025](https://scdb.la.psu.edu/data/2025-release-01/) and
+[2026](https://scdb.la.psu.edu/data/2026-release-01/) release pages through
+permitted access. Keep the originals unmodified in this directory under
+`source-cache/SCDB_2025_01_caseCentered_Citation.csv.zip` and
+`source-cache/SCDB_2026_01_caseCentered_Citation.csv.zip`. Compare their
+SHA-256 values to `zipSha256` in `source-registry.json`. Run
+`make historical-sources historical-benchmark-check` to check the originals,
+members, derivatives and full-field audit. If the bytes cannot be obtained,
+only the full original-field comparison remains unavailable. The compact
+archive supports the scoring, institutional simulations and paper offline.

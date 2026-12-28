@@ -1,125 +1,85 @@
-# JLC Submission Checklist
+# Journal of Law and Courts review checklist
 
-Use this checklist before uploading to Editorial Manager.
+**What Counts as an Institutional Advantage in Constitutional Review?** is a
+Research Article. I checked Cambridge's [preparation rules](https://www.cambridge.org/core/journals/journal-of-law-and-courts/information/author-instructions/preparing-your-materials),
+[submission instructions](https://www.cambridge.org/core/journals/journal-of-law-and-courts/information/author-instructions/submitting-your-materials)
+and [research transparency policy](https://www.cambridge.org/core/journals/journal-of-law-and-courts/information/journal-policies/research-transparency)
+on 28 December 2026 UTC. File checks and author declarations have different owners.
 
-## Main Manuscript
+## Review files
 
-- Main manuscript is anonymous and uses `Anonymous Author`.
-- Both editable files use standard LaTeX, with no private class dependency.
-  Build both from a fresh extraction using [these commands](TEMPLATE-SHIM-NOTICE.md).
-- Select Research Article in the submission portal.
-- Supply an author title page separately, including corresponding author ORCID,
-  affiliations and confirmed competing interests for all authors.
-- Text is below JLC's 10,000-word ceiling unless extra length is justified.
-- Tables and figures appear near first reference rather than at the end.
-- Rendered figure/table placement has been audited for excessive float-driven
-  whitespace with `make figure-placement-audit`.
-- Figures and tables are numbered consecutively and have captions.
-- Citations use Chicago author-date style in the text.
-- Reference list text is in Chicago author-date form, not default `plainnat`
-  output.
-- Reference list is regenerated from `paper/references.bib` and contains only
-  works cited in the manuscript.
-- Legal cases, if added later, are not placed in the reference list.
-- Directional-score formula and component metrics are disclosed.
-- Main text splits court-architecture diagnostics from synthetic mechanism
-  diagnostics and includes an alternative normative-profile table.
-- Main text includes an external diagnostic fit table and makes clear that
-  these checks are not fitted forecasts.
-- Main text discusses the largest diagnostic misses as a calibration roadmap and
-  does not imply that stylized archetype presets reproduce named real courts.
-- Generated diagnostic-miss CSV/Markdown artifacts are current and separate
-  denominator, emergency-procedure, weak-form response, remedy-timing,
-  merits-outcome, and route-mix diagnostics.
-- Back-matter declarations appear as separate headings before references:
-  `Funding Declaration`, `Competing Interests Declaration`,
-  `Data Availability Statement`, and `Ethical Statement`.
-- AI use is declared under `AI Tools Declaration`, including tool names,
-  available model/interface details, dates, access method, modification status,
-  and a concrete use description.
+- Use the anonymous PDF or editable LaTeX for review. Both documents build
+  with the standard article class. The Cambridge template is optional.
+  [Editable build](TEMPLATE-SHIM-NOTICE.md) gives both commands.
+- Check the 10,000-word ceiling, first-person exposition, Chicago 17
+  author-date references, chronological grouped citations and alphabetical
+  bibliography. Check citations against the [search record](../docs/comparative-search-log.md).
+  The article supplies the references for both documents.
+- Check [estimates and limitations](../docs/comparative-claims.csv) against
+  the full appendix. Keep the inconclusive docket test, the exposure audit,
+  original signed contrasts, empty opportunities, unfavorable differences,
+  missed diagnostic bands and unsupported timing comparison visible.
+  The December denominator checks are exploratory.
+- Review consecutively numbered figures and tables near first discussion.
+  Check [placement](figure-placement-audit.md), labels, grayscale legibility,
+  contrast, and [descriptions](accessibility-descriptions.md) for both documents.
+  Text descriptions supplement the figures. These files have no PDF/UA certification.
+- Keep the AI disclosure before references, the analysis description in the
+  methods and the programming credit in each figure caption.
+- Check PDFs for author information, annotations and absolute paths. Check
+  the ZIPs for personal identifiers, private caches, keys, logs, repository
+  metadata and companion data. The replication ZIP records the provenance
+  of its anonymized revision labels. A public working paper or source tree
+  may still be discoverable by searching the title or results.
 
-## Figures, Tables, And Accessibility
+## Replication
 
-- Historical score and claim summaries retain the first empirical evaluation,
-  unsupported duration measure, weak upstream displacement evidence, and partial
-  legislative-response dependence without substituting favorable endpoints.
-- `make paper-historical-check` verifies all thirteen historical publication
-  tables against the source-hashed analysis and frozen test evidence.
-
-- `paper/accessibility-descriptions.md` has one description for every figure
-  and table label in `paper/constitutional-review-design-stress-test.tex`.
-- `paper/figure-placement-audit.md` shows no severe figure/table white-space
-  findings or placement warnings in the compiled manuscript PDF.
-- Final accepted figures are exported as separate high-resolution files if
-  Cambridge requests production artwork.
-- Color and contrast remain legible without relying on color alone.
-- Any third-party figure, table, or excerpt permissions are cleared before
-  submission.
-
-## Supplement And Replication Package
-
-- Supplementary material is anonymized for review.
-- `make paired-campaign` uses a portable `LEGISLATIVE_INPUT` path or a
-  submitted supplementary CSV, not an author-specific absolute path.
-- `make calibration-check` passes, confirming the source-observation matrix can
-  regenerate the calibration target files.
-- `make research-data-check` passes, confirming the research roadmap and
-  source-candidate CSVs parse cleanly, use mapped target families, and pass
-  numeric range and numerator/denominator consistency checks where applicable.
-- `make court-profile-check` passes, confirming the profile-level empirical
-  platform index is synchronized with the source-observation matrix and context
-  rows.
-- `make empirical-platform-check` passes, confirming the profile,
-  family-coverage, promotion-queue, source-gap, candidate-verification,
-  source-acquisition, source-promotion, Markdown roadmap, and court-profile
-  benchmark-card artifacts are synchronized with the profile index and current
-  source-range miss report.
-- `make validation-miss-report` has refreshed the generated source-range miss
-  report after the latest source-check campaign.
-- Supplement includes source code, configuration files, calibration targets,
-  calibration source observations, compact generated reports, a manifest of
-  omitted large outputs, figure/table-generation scripts, and reproduction
-  commands.
-- `make submission-bundle` has generated the local anonymous review bundle
-  under `submission/`.
-- `make paper-pdf-check` passes, confirming that generated LaTeX inputs refresh
-  and both manuscript PDFs build cleanly before ZIP packaging.
-- The submission-bundle validator passes, with no `paper/build` logs, local
-  machine paths, IDE files, `.DS_Store`, generated PDFs, or repository metadata
-  in source/replication ZIPs.
-- The review replication ZIP excludes the largest `reports/*-cases.csv.gz`
-  outputs and run-block interval CSVs and includes
-  `excluded-large-artifacts.txt`; those outputs are regenerated by the campaign
-  commands and should be included in the final public replication deposit or
-  supplied separately if requested.
-- Repository URLs, user paths, commit metadata, and author-identifying file
-  names are removed or redacted in the anonymous submission package.
-- Retained compressed historical evidence is scanned after decompression, not
-  only as opaque gzip bytes.
-- An extracted review package passes `make ci`, then full historical
-  regeneration with `make historical-replication`; regenerated historical
-  output hashes are compared with the retained originals.
-- The original SCDB caches are excluded. Reacquisition uses pinned downloads,
-  and the protocol, forecasts and first evaluation are preserved without
-  rerunning their original freeze/acquisition commands.
-- Accepted replication materials are deposited in an appropriate public
-  repository and cited in the final data availability statement.
-
-## Local Checks
-
-Run these commands from the repository root:
+Run the checks in a fresh replication extraction. The two commands below
+regenerate the earlier validation campaigns and the paper, then the historical
+grid and its independent computational checks. The second command is longer.
 
 ```sh
-make paper-check
-make paper
-make figure-placement-audit
-make research-data-check
-make empirical-platform-check
-make paper-historical-check
-make supplement
-make paper-pdf-check
-make submission-bundle
-make test
+shasum -a 256 -c SHA256SUMS
 make ci
 make historical-replication
+make historical-scores-check historical-analysis-check historical-analysis-validation-check paper-historical-check
+make paper-pdf-check
+make submission-bundle
 ```
+
+Compare regenerated scientific outputs against the supplied digests. Verify
+the separate editable ZIP by compiling both PDFs and comparing their text and
+figures. The frozen scores use the shipped derivatives. The audit of *all*
+original SCDB fields requires the two separately distributed archives.
+[Acquisition and verification](../data/historical/README.md) identify the
+exact inputs. Preserve the original training vintage and the first evaluation.
+
+## Author decisions before submission
+
+- Review the accuracy, originality and interpretation of the entire article,
+  supplement, references, code, AI-assisted text and plots. Confirm authorship,
+  contributions, affiliations, prior dissemination, exclusive submission,
+  related work, financial support, ethics and competing interests.
+  The declarations in the draft await that review.
+- Supply a separate title page with all authors, affiliations, corresponding
+  author details, ORCID and confirmed competing interests for everyone.
+  Confirm the corresponding author's Editorial Manager account.
+- Check rights for input to each AI service and for dissemination. Confirm the
+  tools, versions, dates, access arrangements, terms, modifications and
+  permission to use the stated inputs in the disclosure. Verify the SCDB
+  derivatives, imported stress data and any third-party material. Keep
+  source copies outside the review packet. Tell the editor **at submission**
+  about restrictions on public replication, including any need for an
+  exception. Explain access, code and the original-field check.
+- Authorize submission separately. The packet is for local review.
+
+## Acceptance and final files
+
+Supply final editable files with author details, the title-page repository
+footnote, the public data statement and separate high-resolution figures.
+JLC normally requires public replication materials on **JLC Dataverse by
+transmission of the final files**. Even where another repository supplies
+part of the data, provide the required Dataverse record. Arrange any exception
+with the editor. Include the verified inputs, code and results sufficient to
+replicate all analyses, including the regenerated large files where permitted
+and needed. A deposit requires separate authorization.
