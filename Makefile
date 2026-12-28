@@ -21,6 +21,7 @@ paper-historical-tables:
 	python3 paper/scripts/generate_historical_tables.py
 
 paper-historical-check:
+	python3 -B paper/scripts/audit_estimands.py
 	python3 paper/scripts/generate_historical_tables.py --check
 
 historical-replication:
@@ -206,7 +207,7 @@ test: build
 	java $(JAVA_PROPS) -cp out/main:out/test courtsim.SimulatorTests
 	python3 -m unittest discover -s scripts -p 'test_*measurement*.py'
 
-ci: calibration-check research-data-check court-profile-check historical-scores-check test campaign paired-campaign validation-check benchmark-preservation-check empirical-platform-check sensitivity-check historical-study-check historical-analysis-check historical-analysis-validation-check paper supplement submission-bundle
+ci: paper-historical-check calibration-check research-data-check court-profile-check historical-scores-check test campaign paired-campaign validation-check benchmark-preservation-check empirical-platform-check sensitivity-check historical-study-check historical-analysis-check historical-analysis-validation-check paper supplement submission-bundle
 
 clean:
 	rm -rf out

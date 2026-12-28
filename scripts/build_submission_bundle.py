@@ -93,6 +93,7 @@ def refresh_pdfs() -> None:
     run(["python3", "paper/scripts/generate_tables.py"])
     run(["python3", "paper/scripts/generate_supplement.py"])
     run(["python3", "paper/scripts/generate_historical_tables.py"])
+    run(["python3", "-B", "paper/scripts/audit_estimands.py"])
     run(["python3", "paper/scripts/check_jlc_format.py"])
     run(
         ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-outdir=build", MANUSCRIPT_TEX_NAME],

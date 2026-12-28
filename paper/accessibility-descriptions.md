@@ -198,3 +198,9 @@ distinguish designs within a cell.
 `tab:supp-historical-leadership`: Twelve design/response-setting rows with
 minimum and maximum sampled leadership shares over 52 cells. These are finite
 preference sensitivities, not probabilities of institutional optimality.
+
+`tab:measurement-support` compares reasoned review with current review under
+low emergency pressure. The registered mean difference is negative for all
+four profiles. Only one to four paired runs have orders in both designs.
+Within those runs the differences are positive. The last columns give
+counts of orders with reasons and total orders for each design.

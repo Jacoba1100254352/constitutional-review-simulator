@@ -1,0 +1,708 @@
+{
+  "areaOnly": 0.0029438350677150615,
+  "changed": 7,
+  "gridTotals": {
+    "constitutional-council": {
+      "complianceRate": [
+        353299,
+        499200
+      ],
+      "councilScreenRate": [
+        499200,
+        499200
+      ],
+      "emergencyReasonGivingRate": [
+        65881,
+        91195
+      ],
+      "intakeAcceptanceRate": [
+        499200,
+        22150813
+      ],
+      "invalidationLegislativeResponseRate": [
+        0,
+        106369
+      ],
+      "legislativeResponseRate": [
+        0,
+        499200
+      ],
+      "meritsFollowUpRate": [
+        13046,
+        91195
+      ],
+      "meritsInvalidationRate": [
+        106369,
+        421051
+      ],
+      "reversalRate": [
+        106369,
+        499200
+      ],
+      "timelyLegislativeResponseRate": [
+        0,
+        0
+      ],
+      "weakFormDeclarationRate": [
+        0,
+        499200
+      ]
+    },
+    "council-with-full-court-structure": {
+      "complianceRate": [
+        354808,
+        499200
+      ],
+      "councilScreenRate": [
+        0,
+        499200
+      ],
+      "emergencyReasonGivingRate": [
+        66243,
+        90968
+      ],
+      "intakeAcceptanceRate": [
+        499200,
+        22151926
+      ],
+      "invalidationLegislativeResponseRate": [
+        0,
+        107395
+      ],
+      "legislativeResponseRate": [
+        0,
+        499200
+      ],
+      "meritsFollowUpRate": [
+        12951,
+        90968
+      ],
+      "meritsInvalidationRate": [
+        107395,
+        421183
+      ],
+      "reversalRate": [
+        107395,
+        499200
+      ],
+      "timelyLegislativeResponseRate": [
+        0,
+        0
+      ],
+      "weakFormDeclarationRate": [
+        0,
+        499200
+      ]
+    },
+    "current-federal-court": {
+      "complianceRate": [
+        222021,
+        499200
+      ],
+      "councilScreenRate": [
+        0,
+        499200
+      ],
+      "emergencyReasonGivingRate": [
+        4826,
+        214020
+      ],
+      "intakeAcceptanceRate": [
+        499200,
+        21499464
+      ],
+      "invalidationLegislativeResponseRate": [
+        0,
+        112555
+      ],
+      "legislativeResponseRate": [
+        0,
+        499200
+      ],
+      "meritsFollowUpRate": [
+        0,
+        214020
+      ],
+      "meritsInvalidationRate": [
+        112555,
+        285180
+      ],
+      "reversalRate": [
+        112555,
+        499200
+      ],
+      "timelyLegislativeResponseRate": [
+        0,
+        0
+      ],
+      "weakFormDeclarationRate": [
+        0,
+        499200
+      ]
+    },
+    "reasoned-emergency-review": {
+      "complianceRate": [
+        327759,
+        499200
+      ],
+      "councilScreenRate": [
+        0,
+        499200
+      ],
+      "emergencyReasonGivingRate": [
+        55112,
+        62988
+      ],
+      "intakeAcceptanceRate": [
+        499200,
+        22300004
+      ],
+      "invalidationLegislativeResponseRate": [
+        0,
+        187787
+      ],
+      "legislativeResponseRate": [
+        0,
+        499200
+      ],
+      "meritsFollowUpRate": [
+        62988,
+        62988
+      ],
+      "meritsInvalidationRate": [
+        187787,
+        499200
+      ],
+      "reversalRate": [
+        187787,
+        499200
+      ],
+      "timelyLegislativeResponseRate": [
+        0,
+        0
+      ],
+      "weakFormDeclarationRate": [
+        0,
+        499200
+      ]
+    },
+    "reasoned-with-fast-procedure": {
+      "complianceRate": [
+        242763,
+        499200
+      ],
+      "councilScreenRate": [
+        0,
+        499200
+      ],
+      "emergencyReasonGivingRate": [
+        37153,
+        214686
+      ],
+      "intakeAcceptanceRate": [
+        499200,
+        21496256
+      ],
+      "invalidationLegislativeResponseRate": [
+        0,
+        106720
+      ],
+      "legislativeResponseRate": [
+        0,
+        499200
+      ],
+      "meritsFollowUpRate": [
+        0,
+        214686
+      ],
+      "meritsInvalidationRate": [
+        106720,
+        284514
+      ],
+      "reversalRate": [
+        106720,
+        499200
+      ],
+      "timelyLegislativeResponseRate": [
+        0,
+        0
+      ],
+      "weakFormDeclarationRate": [
+        0,
+        499200
+      ]
+    },
+    "weak-form-half-response": {
+      "complianceRate": [
+        384188,
+        499200
+      ],
+      "councilScreenRate": [
+        0,
+        499200
+      ],
+      "emergencyReasonGivingRate": [
+        63608,
+        91183
+      ],
+      "intakeAcceptanceRate": [
+        499200,
+        567998
+      ],
+      "invalidationLegislativeResponseRate": [
+        0,
+        0
+      ],
+      "legislativeResponseRate": [
+        76198,
+        499200
+      ],
+      "meritsFollowUpRate": [
+        12965,
+        91183
+      ],
+      "meritsInvalidationRate": [
+        0,
+        420982
+      ],
+      "reversalRate": [
+        0,
+        499200
+      ],
+      "timelyLegislativeResponseRate": [
+        24,
+        76198
+      ],
+      "weakFormDeclarationRate": [
+        143530,
+        499200
+      ]
+    },
+    "weak-form-no-response": {
+      "complianceRate": [
+        379770,
+        499200
+      ],
+      "councilScreenRate": [
+        0,
+        499200
+      ],
+      "emergencyReasonGivingRate": [
+        63202,
+        91229
+      ],
+      "intakeAcceptanceRate": [
+        499200,
+        567995
+      ],
+      "invalidationLegislativeResponseRate": [
+        0,
+        0
+      ],
+      "legislativeResponseRate": [
+        0,
+        499200
+      ],
+      "meritsFollowUpRate": [
+        12918,
+        91229
+      ],
+      "meritsInvalidationRate": [
+        0,
+        420889
+      ],
+      "reversalRate": [
+        0,
+        499200
+      ],
+      "timelyLegislativeResponseRate": [
+        0,
+        0
+      ],
+      "weakFormDeclarationRate": [
+        143010,
+        499200
+      ]
+    },
+    "weak-form-review": {
+      "complianceRate": [
+        390046,
+        499200
+      ],
+      "councilScreenRate": [
+        0,
+        499200
+      ],
+      "emergencyReasonGivingRate": [
+        63292,
+        91102
+      ],
+      "intakeAcceptanceRate": [
+        499200,
+        567845
+      ],
+      "invalidationLegislativeResponseRate": [
+        0,
+        0
+      ],
+      "legislativeResponseRate": [
+        151943,
+        499200
+      ],
+      "meritsFollowUpRate": [
+        12871,
+        91102
+      ],
+      "meritsInvalidationRate": [
+        0,
+        420969
+      ],
+      "reversalRate": [
+        0,
+        499200
+      ],
+      "timelyLegislativeResponseRate": [
+        13052,
+        151943
+      ],
+      "weakFormDeclarationRate": [
+        143557,
+        499200
+      ]
+    }
+  },
+  "invalidationSupport": [
+    {
+      "context": "baseline",
+      "meritsInvalidationRate": -0.017633304195804222,
+      "profile": "frozen-generator",
+      "reversalRate": 0.14572916666666663
+    },
+    {
+      "context": "emergencyPressure-low",
+      "meritsInvalidationRate": -0.020604979945288537,
+      "profile": "frozen-generator",
+      "reversalRate": 0.004375000000000018
+    },
+    {
+      "context": "emergencyPressure-high",
+      "meritsInvalidationRate": 0.04981431159420291,
+      "profile": "frozen-generator",
+      "reversalRate": 0.38354166666666667
+    },
+    {
+      "context": "rightsThreatRate-low",
+      "meritsInvalidationRate": -0.01811454440291868,
+      "profile": "frozen-generator",
+      "reversalRate": 0.09229166666666669
+    },
+    {
+      "context": "rightsThreatRate-high",
+      "meritsInvalidationRate": -0.013270206596592948,
+      "profile": "frozen-generator",
+      "reversalRate": 0.25281250000000005
+    },
+    {
+      "context": "appointmentPolarization-low",
+      "meritsInvalidationRate": -0.026813891632249953,
+      "profile": "frozen-generator",
+      "reversalRate": 0.14125
+    },
+    {
+      "context": "appointmentPolarization-high",
+      "meritsInvalidationRate": -0.018644912156585314,
+      "profile": "frozen-generator",
+      "reversalRate": 0.15583333333333332
+    },
+    {
+      "context": "legislativeConflict-low",
+      "meritsInvalidationRate": -0.014477331130690163,
+      "profile": "frozen-generator",
+      "reversalRate": 0.13458333333333333
+    },
+    {
+      "context": "legislativeConflict-high",
+      "meritsInvalidationRate": -0.015083212655783773,
+      "profile": "frozen-generator",
+      "reversalRate": 0.16354166666666664
+    },
+    {
+      "context": "implementationCapacity-low",
+      "meritsInvalidationRate": -0.018369624367572668,
+      "profile": "frozen-generator",
+      "reversalRate": 0.14645833333333333
+    },
+    {
+      "context": "implementationCapacity-high",
+      "meritsInvalidationRate": -0.016356231030173196,
+      "profile": "frozen-generator",
+      "reversalRate": 0.1523958333333333
+    },
+    {
+      "context": "partyFragmentation-low",
+      "meritsInvalidationRate": -0.019953565796390405,
+      "profile": "frozen-generator",
+      "reversalRate": 0.14020833333333332
+    },
+    {
+      "context": "partyFragmentation-high",
+      "meritsInvalidationRate": -0.01815046540217774,
+      "profile": "frozen-generator",
+      "reversalRate": 0.14427083333333332
+    },
+    {
+      "context": "baseline",
+      "meritsInvalidationRate": -0.021810781635530463,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.1390625
+    },
+    {
+      "context": "emergencyPressure-low",
+      "meritsInvalidationRate": -0.02641186450105687,
+      "profile": "recency-weighted-15y",
+      "reversalRate": -0.0006250000000000422
+    },
+    {
+      "context": "emergencyPressure-high",
+      "meritsInvalidationRate": 0.0059556159420290355,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.3719791666666667
+    },
+    {
+      "context": "rightsThreatRate-low",
+      "meritsInvalidationRate": -0.020994929727806477,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.08614583333333331
+    },
+    {
+      "context": "rightsThreatRate-high",
+      "meritsInvalidationRate": -0.013209994313760687,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.24156249999999996
+    },
+    {
+      "context": "appointmentPolarization-low",
+      "meritsInvalidationRate": -0.017941189466242513,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.13802083333333334
+    },
+    {
+      "context": "appointmentPolarization-high",
+      "meritsInvalidationRate": -0.020478317451914585,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.14760416666666665
+    },
+    {
+      "context": "legislativeConflict-low",
+      "meritsInvalidationRate": -0.012795951194923827,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.13541666666666666
+    },
+    {
+      "context": "legislativeConflict-high",
+      "meritsInvalidationRate": -0.009619187600213797,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.165
+    },
+    {
+      "context": "implementationCapacity-low",
+      "meritsInvalidationRate": -0.020508297516714402,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.14760416666666665
+    },
+    {
+      "context": "implementationCapacity-high",
+      "meritsInvalidationRate": -0.01614353891336273,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.14156249999999998
+    },
+    {
+      "context": "partyFragmentation-low",
+      "meritsInvalidationRate": -0.018788584295208133,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.14125
+    },
+    {
+      "context": "partyFragmentation-high",
+      "meritsInvalidationRate": -0.014229199752955723,
+      "profile": "recency-weighted-15y",
+      "reversalRate": 0.14770833333333333
+    },
+    {
+      "context": "baseline",
+      "meritsInvalidationRate": -0.026118697478991593,
+      "profile": "expanding-history",
+      "reversalRate": 0.13625
+    },
+    {
+      "context": "emergencyPressure-low",
+      "meritsInvalidationRate": -0.022632295477219844,
+      "profile": "expanding-history",
+      "reversalRate": 0.0017708333333333326
+    },
+    {
+      "context": "emergencyPressure-high",
+      "meritsInvalidationRate": 0.021297532362459515,
+      "profile": "expanding-history",
+      "reversalRate": 0.37666666666666665
+    },
+    {
+      "context": "rightsThreatRate-low",
+      "meritsInvalidationRate": -0.025409046493991366,
+      "profile": "expanding-history",
+      "reversalRate": 0.08156250000000001
+    },
+    {
+      "context": "rightsThreatRate-high",
+      "meritsInvalidationRate": -0.011159798452402447,
+      "profile": "expanding-history",
+      "reversalRate": 0.2483333333333333
+    },
+    {
+      "context": "appointmentPolarization-low",
+      "meritsInvalidationRate": -0.02703447933227343,
+      "profile": "expanding-history",
+      "reversalRate": 0.13343750000000001
+    },
+    {
+      "context": "appointmentPolarization-high",
+      "meritsInvalidationRate": -0.026147584033613447,
+      "profile": "expanding-history",
+      "reversalRate": 0.14437499999999998
+    },
+    {
+      "context": "legislativeConflict-low",
+      "meritsInvalidationRate": -0.015258510842024675,
+      "profile": "expanding-history",
+      "reversalRate": 0.13343749999999996
+    },
+    {
+      "context": "legislativeConflict-high",
+      "meritsInvalidationRate": -0.009207996248094708,
+      "profile": "expanding-history",
+      "reversalRate": 0.16510416666666666
+    },
+    {
+      "context": "implementationCapacity-low",
+      "meritsInvalidationRate": -0.015362017015242813,
+      "profile": "expanding-history",
+      "reversalRate": 0.15125
+    },
+    {
+      "context": "implementationCapacity-high",
+      "meritsInvalidationRate": -0.01624104100575724,
+      "profile": "expanding-history",
+      "reversalRate": 0.14614583333333336
+    },
+    {
+      "context": "partyFragmentation-low",
+      "meritsInvalidationRate": -0.021671227378867508,
+      "profile": "expanding-history",
+      "reversalRate": 0.140625
+    },
+    {
+      "context": "partyFragmentation-high",
+      "meritsInvalidationRate": -0.02216327519379846,
+      "profile": "expanding-history",
+      "reversalRate": 0.14260416666666664
+    },
+    {
+      "context": "baseline",
+      "meritsInvalidationRate": -0.031869546247818514,
+      "profile": "previous-term",
+      "reversalRate": 0.11552083333333332
+    },
+    {
+      "context": "emergencyPressure-low",
+      "meritsInvalidationRate": -0.020302856865356878,
+      "profile": "previous-term",
+      "reversalRate": 0.0016666666666666496
+    },
+    {
+      "context": "emergencyPressure-high",
+      "meritsInvalidationRate": 0.05882543103448279,
+      "profile": "previous-term",
+      "reversalRate": 0.3321875
+    },
+    {
+      "context": "rightsThreatRate-low",
+      "meritsInvalidationRate": -0.024170824502531496,
+      "profile": "previous-term",
+      "reversalRate": 0.06885416666666666
+    },
+    {
+      "context": "rightsThreatRate-high",
+      "meritsInvalidationRate": -0.01510446545954347,
+      "profile": "previous-term",
+      "reversalRate": 0.22614583333333327
+    },
+    {
+      "context": "appointmentPolarization-low",
+      "meritsInvalidationRate": -0.009420754575457546,
+      "profile": "previous-term",
+      "reversalRate": 0.12718750000000004
+    },
+    {
+      "context": "appointmentPolarization-high",
+      "meritsInvalidationRate": -0.015718407840037474,
+      "profile": "previous-term",
+      "reversalRate": 0.13333333333333333
+    },
+    {
+      "context": "legislativeConflict-low",
+      "meritsInvalidationRate": -0.018405712830054932,
+      "profile": "previous-term",
+      "reversalRate": 0.11270833333333333
+    },
+    {
+      "context": "legislativeConflict-high",
+      "meritsInvalidationRate": -0.010134632224168105,
+      "profile": "previous-term",
+      "reversalRate": 0.14364583333333333
+    },
+    {
+      "context": "implementationCapacity-low",
+      "meritsInvalidationRate": -0.017760695187165776,
+      "profile": "previous-term",
+      "reversalRate": 0.129375
+    },
+    {
+      "context": "implementationCapacity-high",
+      "meritsInvalidationRate": -0.014315081120943929,
+      "profile": "previous-term",
+      "reversalRate": 0.13177083333333336
+    },
+    {
+      "context": "partyFragmentation-low",
+      "meritsInvalidationRate": -0.02116546799623481,
+      "profile": "previous-term",
+      "reversalRate": 0.12406250000000002
+    },
+    {
+      "context": "partyFragmentation-high",
+      "meritsInvalidationRate": -0.011752968337730874,
+      "profile": "previous-term",
+      "reversalRate": 0.12906250000000002
+    }
+  ],
+  "labels": {
+    "explicit-issue": 7,
+    "issue-area": 46,
+    "residual-area": 13
+  },
+  "materialOppositeInvalidationDirections": 41,
+  "missingIssueOrArea": 0,
+  "n": 66,
+  "oneRelabelMax": 0.0031794839003831503,
+  "oneRelabelMin": 0.00022938490846755792,
+  "oppositeInvalidationDirections": 47,
+  "preferenceReversals": {
+    "constitutional-council / weak-form-review": 0,
+    "current-federal-court / constitutional-council": 364,
+    "current-federal-court / reasoned-emergency-review": 1,
+    "current-federal-court / weak-form-review": 0,
+    "reasoned-emergency-review / constitutional-council": 146,
+    "reasoned-emergency-review / weak-form-review": 642
+  },
+  "primary": 0.001704434404425354
+}
