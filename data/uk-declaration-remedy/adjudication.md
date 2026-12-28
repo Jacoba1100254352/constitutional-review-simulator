@@ -15,7 +15,7 @@ human coder has adjudicated the disputed readings.
 | 44 | JR 7 supplies relief on 21 May 2021 after substantive judgment on 13 May. M23 p40 documents an intention. M26 p41 still describes options. Neither establishes enactment. |
 | 45 | JRC 74–75, 100 and JRS 10–11, 96–97, 103 identify a common-law declaration, a reversal on 3 May 2023 and a later unsuccessful appeal. Keep the administrative number and test its inclusion. |
 | 46 | MOR summary item 2 and MORS 1–10, 130–131 link the declaration to s30 of the 2021 Act. The Supreme Court set it aside on 19 April 2023. |
-| 47 | M25 p45 and M26 p42 describe the continuing assessment of options. The period through June 2025 is observed. |
+| 47 | M25 p45 and M26 p42 describe the continuing assessment of options. DEAN 131 leaves the order to follow on 15 June 2023. M23 p44 gives 29 June. Both windows are observed. |
 | 48 | M24 pp42–43, QH 63 and QC 70 identify the precise defect and February ruling. QC 88, 144, 148 remove both grounds on 11 March 2025. QS 145 dismisses a later appeal on 22 September 2026. The last date is outside the cutoff. |
 | 54 | MER 121 concerns protection from detriment. Section 76 of the Employment Rights Act 2025 inserted s236A(1) requiring prescription. The framework commenced fully in February (S54 I3, I5). SI 2026/1099 reg 3 supplied the prescription on 15 October, effective 30 October. M26 p46 describes both. The last two events are outside the cutoff. |
 | 55–57 | IH 28–29 and 259–261 give the May 13 reasons and leave the order to follow. IO 1 sets out the agreed order, including 4(a), (b) and (c). IO 19 refuses a stay and gives immediate effect on 31 May 2024. Order 4(b) includes s25, omitted in M26. Section 57 belongs to a different issue. The Border Security, Asylum and Immigration Act 2025 ss41(1)(a),(d), 65(3)(a) repealed ss1–6 and 16–28 on 2 December 2025. The appeal stay in M26 pp47–48 and IA does not reverse these orders. Test exclusion of this uncommenced scheme. There is one legislative action, with no inference about legislative motives. |
@@ -57,6 +57,9 @@ declarations have their own later anchors.
 * For 6 and 20, use the first Court of Appeal reversal (HL p114 or MB
   87–88) and keep later judgments separate. For 26, FT 4 distinguishes
   the original decision from the appeal used as a heading in M19.
+* For 16 the Prevention of Terrorism Act 2005 s16(3) puts the specific
+  repeal into force on 14 March, three days after assent. I corrected
+  the draft that followed the date of the Act as a whole.
 * For 13, 14, 21 and 32, retain the prior statutory change in the archive.
   The scheme in Wright had already been enacted even though transition
   continued. The declaration was reversed and later reinstated. Miranda
@@ -79,6 +82,7 @@ declarations have their own later anchors.
   SI 2019/1164. I record a partial change under a literal reading. The
   s4C relief for 37 is separate. Both changes were late.
 * For 39, s2 of the 2019 Act enabled regulations. SI 2019/1458 completed
-  the change. For 40, the earlier draft followed M22 p41 on entry into
+  the change. For 40, M20 pp44–45 and FEE 7.7–7.8 establish an earlier fee waiver.
+  The interim step preserved discretion. The earlier draft followed M22 p41 on entry into
   force. S40 I1–I2 and SI 2022/590 Sch1 para 6 put s7 into force on
   28 June 2022, following 28 April assent. Neither date qualifies.

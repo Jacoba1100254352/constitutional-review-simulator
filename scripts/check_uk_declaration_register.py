@@ -27,7 +27,7 @@ LEGISLATIVE = {
     "partial_enacted", "partial_commenced", "related_enacted", "related_commenced",
 }
 EVENT_KINDS = JUDICIAL | LEGISLATIVE | {"policy_announced", "proposal_laid", "bill_introduced"}
-SOURCE_KINDS = {"report_pdf", "document_pdf", "judgment_xml", "judgment_pdf", "instrument_xml", "locator"}
+SOURCE_KINDS = {"report_pdf", "document_pdf", "document_xml", "judgment_xml", "judgment_pdf", "instrument_xml", "locator"}
 
 
 def require(ok, message):
@@ -139,7 +139,7 @@ def check_records(anchors, events, sources, snapshots):
             require(row["event_date"] <= ds["source_date"] or ds["kind"] == "instrument_xml",
                     f"Date outside supporting source {event}")
         if inst:
-            require(sources[inst]["kind"] == "instrument_xml", f"Unknown instrument {event}")
+            require(inst in sources and sources[inst]["kind"] == "instrument_xml", f"Unknown instrument {event}")
             if not kind.endswith("_commenced"):
                 require(inst == row["date_source"] and row["event_date"] == sources[inst]["source_date"],
                         f"Assent or making date mismatch {event}")
@@ -174,6 +174,8 @@ def verify_bytes(src, raw, events):
         require(raw.startswith(b"%PDF"), f"Not a PDF {key}")
         return
     doc = ET.fromstring(raw)
+    if src["kind"] == "document_xml":
+        return
     if src["kind"] == "judgment_xml":
         stamp = doc.find(".//{*}FRBRdate")
         require(stamp is not None and stamp.get("name") == "judgment"
