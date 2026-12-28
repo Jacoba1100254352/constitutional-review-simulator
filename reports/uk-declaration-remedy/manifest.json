@@ -1,10 +1,10 @@
 {
   "inputs": {
-    "data/uk-declaration-remedy/adjudication.md": "fc9a5250c9dcff1957bb72f52d400c4a378fe86da1d987133152a6adac224030",
+    "data/uk-declaration-remedy/adjudication.md": "84a782cd703efb7ff3cf1ac0412838f88900b5b8ba8e9554340b0c7c8f9a1a61",
     "data/uk-declaration-remedy/annex-a-statuses.csv": "15d1809c2a9178cf9734cd909806dedc722ecce644c5d0f6bc77d43bc58c60c1",
-    "data/uk-declaration-remedy/declarations.csv": "d44772349a8dca4a7f71d5470b34352d128bb3a7da1ccdeb27784ca340f1c8ef",
+    "data/uk-declaration-remedy/declarations.csv": "09773a94725850078242934b7a091093e5353972da72b2ea9ed0e2bdb2042bda",
     "data/uk-declaration-remedy/events.csv": "56cb56adcde78c474c2ccc24bcb427253a8300e38e11c3a47a2b912ee7d732e8",
-    "data/uk-declaration-remedy/evidence-sources.csv": "b90ba4e3f057b3024a5a22efb5a064b374d3e19a3dd66691d1c624afcbbaee51",
+    "data/uk-declaration-remedy/evidence-sources.csv": "bd22c8f16f0b62b4337359ed1338fe2c17ba4b2f11c48d2a0129ddd4ce2b15dc",
     "data/uk-declaration-remedy/sources.json": "68ca60405260864355d9f8aa5bd155a16a9e6598ea51f1929e4ce4fc074e48d1",
     "docs/uk-declaration-remedy-protocol.md": "8aeaee285196b31cdc0414219a58ecd10c1a0b831223738132fe99a41871bae2",
     "scripts/check_uk_declaration_register.py": "20d92b89983da6589bfb68f92116ec9b54317a51ae2d4337af4d212346805dc7",

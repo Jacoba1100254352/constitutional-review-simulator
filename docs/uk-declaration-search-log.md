@@ -42,3 +42,12 @@ date and a [contemporary account of the disposition](https://www.scottishlegal.c
 The appellate PDF link did not resolve. The register relies on the case
 entry at M26 p55 for the recall. The Scottish first-instance judgment is
 pinned separately. This proceeding is outside the evaluation period.
+
+For number 9, “Blood Tarbuck Sullivan High Court 28 February 2003” led
+to [Hansard, 28 March 2003](https://hansard.parliament.uk/commons/2003-03-28/debates/e5e83258-2421-4725-9a8b-7a6b66b24511/OrdersOfTheDay)
+and the [Joint Committee's case table](https://publications.parliament.uk/pa/jt200506/jtselect/jtrights/239/23909.htm).
+I checked the attribution against [Clare Dyer's contemporary account](https://www.theguardian.com/uk/2003/mar/01/claredyer).
+The debate identifies the High Court and the judge. The table connects
+the ruling to the Act. Neither gives the full order. This correction to
+the court field leaves the anchor, remedy, training eligibility and
+historical score unchanged.

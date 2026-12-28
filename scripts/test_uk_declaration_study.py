@@ -200,6 +200,16 @@ class RegisterTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_bytes(self.sources["M26"], b"changed bytes", self.events)
 
+    def test_unreported_order_has_a_known_court(self):
+        row = self.rows["9"]
+        self.assertEqual(row["issuing_court"], "High Court")
+        self.assertIn("Sullivan J", row["issuing_reference"])
+        self.assertEqual(row["anchor_source_url"], self.sources["BLH"]["url"])
+        self.assertEqual(row["order_locator"].split()[0], self.sources["BLJ"]["source_id"])
+        result = next(r for r in self.csv("outcomes") if r["id"] == "9")
+        self.assertEqual((result["origin"], result["exit_date"], result["evidence_date"]),
+                         ("2003-02-28", "2003-09-18", "2019-10-31"))
+
     def test_published_and_dated_populations(self):
         self.assertEqual(self.summary["enrolled"]["declarations"], 16)
         self.assertEqual(self.summary["enrolled"]["proceedings"], 10)

@@ -63,7 +63,7 @@ rights, visiting the public locators and checking separately obtained files.
 With the pinned files present run the register checker with `--verify-cache`
 and run `python3 -B scripts/uk_declaration_snapshots.py` with Poppler installed.
 To request missing public sources from their issuers use the checker's
-`--fetch` option. A changed file needs manual review. The 17 locator-only
+`--fetch` option. A changed file needs manual review. The 19 locator-only
 items also require direct reading.
 
 The comparison with [Stuart Wallace's July workbook](https://doi.org/10.5518/1931)
