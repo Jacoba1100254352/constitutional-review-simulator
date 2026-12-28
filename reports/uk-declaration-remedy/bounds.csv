@@ -1,0 +1,9 @@
+endpoint,law,enrollment,min_n,max_n,low,high,equal_proceeding_low,equal_proceeding_high
+enacted,all,reported_window,15,15,0.266666667,0.266666667,0.222222222,0.222222222
+enacted,all,order_may_be_later,14,15,0.214285714,0.266666667,0.125000000,0.222222222
+enacted,operating,reported_window,12,12,0.083333333,0.083333333,0.125000000,0.125000000
+enacted,operating,order_may_be_later,11,12,0,0.083333333,0,0.125000000
+commenced,all,reported_window,15,15,0.200000000,0.266666667,0.111111111,0.222222222
+commenced,all,order_may_be_later,14,15,0.200000000,0.266666667,0.111111111,0.222222222
+commenced,operating,reported_window,12,12,0,0.083333333,0,0.125000000
+commenced,operating,order_may_be_later,11,12,0,0.083333333,0,0.125000000

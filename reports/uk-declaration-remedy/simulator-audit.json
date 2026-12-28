@@ -1,0 +1,225 @@
+{
+  "cases_per_run": 80,
+  "compatible": false,
+  "decision": "Do not score the simulator. No matched calendar-enactment forecasts.",
+  "export": "constitutional-review-validation-v1-cases.csv.gz",
+  "export_sha256": "376bc0e9c44dce16e1d86b4cec02e633882737c01388d4ac8ef9c043b58bc84f",
+  "fields": [
+    "caseKey",
+    "caseName",
+    "caseDescription",
+    "scenarioKey",
+    "scenario",
+    "scenarioKind",
+    "reviewMechanism",
+    "runIndex",
+    "caseIndex",
+    "globalCaseIndex",
+    "caseId",
+    "source",
+    "reviewPeriod",
+    "caseType",
+    "doctrineArea",
+    "policyDomain",
+    "jurisdiction",
+    "lowerCourtPath",
+    "policyPosition",
+    "rightsThreat",
+    "publicSupport",
+    "legislativeMandate",
+    "urgency",
+    "legalAmbiguity",
+    "constitutionalSalience",
+    "lowerCourtConflict",
+    "lowerCourtPanelSkew",
+    "stateFederalTension",
+    "intercourtConflict",
+    "certiorariPressure",
+    "timeToReview",
+    "lowerCourtGovernmentWin",
+    "executivePressure",
+    "conflictOfInterestRisk",
+    "casePublicTrust",
+    "litigantCapacity",
+    "publicInterestSupport",
+    "governmentRepeatPlayerAdvantage",
+    "reviewed",
+    "emergencyOrder",
+    "emergencyReliefGranted",
+    "meritsReview",
+    "meritsInvalidated",
+    "invalidated",
+    "lawEffectiveAfterReview",
+    "intakeFilings",
+    "screenedFilings",
+    "intakeAcceptanceRate",
+    "reasonsGiven",
+    "voteDisclosed",
+    "publicDisagreement",
+    "emergencyApplicantType",
+    "governmentEmergencyApplicant",
+    "governmentEmergencyWin",
+    "meritsFollowUp",
+    "enBancReview",
+    "crossChecked",
+    "councilScreen",
+    "overrideUsed",
+    "weakFormDeclaration",
+    "suspendedDeclaration",
+    "legislativeResponse",
+    "legislativeResponseDelay",
+    "legislativeResponseDeadline",
+    "timelyLegislativeResponse",
+    "rightsImpactStatement",
+    "ombudsmanTriggered",
+    "publicDefenderParticipation",
+    "preEnactmentReview",
+    "abstractReview",
+    "supranationalRoute",
+    "preliminaryReferenceRoute",
+    "appealRoute",
+    "directActionRoute",
+    "recusedJustices",
+    "participatingJustices",
+    "strikeVoteShare",
+    "majorityShare",
+    "legalStability",
+    "rightsProtection",
+    "partisanAlignment",
+    "shadowDocketAbuse",
+    "legitimacy",
+    "reversalMagnitude",
+    "constitutionalConflict",
+    "democraticResponsiveness",
+    "legislativeResponseCredibility",
+    "caseSelectionAccess",
+    "implementationCapacity",
+    "democraticConstitutionalism",
+    "vetoRelocationRisk",
+    "legalTransplantFeasibility",
+    "politicalCultureSensitivity",
+    "independenceAccountabilityBalance",
+    "complianceRate",
+    "complied",
+    "defied",
+    "workaround",
+    "repeatedLitigation",
+    "executiveImplementation",
+    "agencyNonacquiescence",
+    "legislativeReenactment",
+    "localGovernmentCompliance",
+    "publicTrustAfter",
+    "legislativeConflictAfter",
+    "courtCurbingPressure",
+    "amendmentPressure",
+    "concurrenceFragmentation",
+    "dissentIntensity",
+    "replacementPressure",
+    "administrativeLoad",
+    "directCourtCost",
+    "upstreamScreeningCost",
+    "capacityStrainCost",
+    "institutionalBudgetCost",
+    "institutionalDelayCost",
+    "implementationComplexity",
+    "totalInstitutionalCost",
+    "statuteDispositions",
+    "statuteNullifications"
+  ],
+  "input_sha256": {
+    "config/calibration/uk-human-rights-doi-2025.csv": "5c24669d4b75031dd55e6397f289c56808e9dea68cba22f9814c41c4b66444a7",
+    "scripts/uk_declaration_mapping.py": "5f89a3bbe3183a89da1b9f00e1e41e0060750a77e894aba5ad28dbfb51773af9"
+  },
+  "missing_for_endpoint": {
+    "clock": "Review periods and dimensionless delay and deadline indices lack a calendar origin or conversion.",
+    "competing_exit": "No effective appellate reversal date for the declaration.",
+    "forecast": "No as-of-origin probability for completion before reversal by the second anniversary.",
+    "population": "One UK Supreme Court preset uses synthetic federal/state jurisdictions. The inventory covers multiple UK domestic courts.",
+    "response": "A triggered reply has no linked Act or SI, provision, completeness or last-instrument test.",
+    "unit": "A case flag supplies neither a numbered order nor separate adjudicated provisions."
+  },
+  "observed": {
+    "cases": 9600,
+    "declared": {
+      "cases": 3996,
+      "law_effective": 0,
+      "replies": 3996,
+      "timely": 0
+    },
+    "declared_reply_indices": {
+      "deadline": [
+        0.29,
+        0.36
+      ],
+      "delay": [
+        0.339,
+        0.59
+      ],
+      "delay_minus_deadline": [
+        0.001,
+        0.263
+      ]
+    },
+    "jurisdictions": {
+      "federal": 3674,
+      "mixed_state_federal": 2592,
+      "state": 3334
+    },
+    "other": {
+      "cases": 5604,
+      "law_effective": 5104,
+      "replies": 155,
+      "timely": 0
+    },
+    "replies": 4151,
+    "review_periods": {
+      "1": 2400,
+      "2": 2400,
+      "3": 2400,
+      "4": 2400
+    }
+  },
+  "preset": "uk-supreme-court",
+  "prior_exposure_n_value": {
+    "legislative_response_credibility": [
+      63,
+      0.4286
+    ],
+    "legislative_response_rate": [
+      63,
+      0.4444
+    ]
+  },
+  "runs": 120,
+  "seed": 20260501,
+  "trace": {
+    "src/main/java/courtsim/institution/ConstitutionalReviewProcess.java": {
+      "lines": [
+        188,
+        226,
+        229
+      ],
+      "sha256": "f104eee90649070dbc458471f3a4b17abcb4692142adc286f9245ecc08c69928"
+    },
+    "src/main/java/courtsim/institution/DesignConfiguration.java": {
+      "lines": [
+        306,
+        307,
+        316,
+        322,
+        326
+      ],
+      "sha256": "613dd03b2fb5b9c362082c121b986424d9715ba7d58f84da4a91307124faefb3"
+    },
+    "src/main/java/courtsim/institution/PostDecisionResponseModel.java": {
+      "lines": [
+        75,
+        91,
+        109,
+        110,
+        168
+      ],
+      "sha256": "ad20fff6881e8a25b8a626e18ddc9476db0c9f801396aa366ea646ba94dc82e1"
+    }
+  }
+}

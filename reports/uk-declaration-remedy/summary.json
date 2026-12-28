@@ -1,0 +1,167 @@
+{
+  "bootstrap": {
+    "draws": 20000,
+    "quantiles": "sorted zero-based floor((draws-1)*p), p=0.025 and 0.975",
+    "seed": 20261228,
+    "unit": "connected component, fixed forecasts"
+  },
+  "cutoff": "2026-07-31",
+  "design": "retrospective",
+  "enrolled": {
+    "declarations": 16,
+    "excluded": {
+      "45": "excluded_common_law"
+    },
+    "proceedings": 10
+  },
+  "historical_diagnostic": {
+    "brier": 0.19926734163402038,
+    "equal_proceeding_brier": 0.18114389710501844,
+    "interval": [
+      0.0755708582969552,
+      0.3830347498750305
+    ],
+    "mean_p": 0.2748714719189687,
+    "n": 15,
+    "observed": 0.26666666666666666
+  },
+  "inventory": {
+    "after_cutoff": [
+      [
+        "48",
+        "2026-09-22"
+      ],
+      [
+        "54",
+        "2026-10-15"
+      ],
+      [
+        "54",
+        "2026-10-30"
+      ]
+    ],
+    "by_cohort": {
+      "evaluation": 16,
+      "later": 6,
+      "reference": 42
+    },
+    "events": 140,
+    "rows": 64
+  },
+  "inventory_comparison": {
+    "bin_only": [
+      "43"
+    ],
+    "both": [
+      "58"
+    ],
+    "by_proceeding": {
+      "49": 9,
+      "54": 1,
+      "58": 1
+    },
+    "changed_ids": [
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "58",
+      "59",
+      "60",
+      "61",
+      "62"
+    ],
+    "new_ids": [
+      "64"
+    ],
+    "timed_only": [
+      "55",
+      "56",
+      "57"
+    ]
+  },
+  "later": {
+    "censored": 3,
+    "reversed_first": 3
+  },
+  "paired_comparison": {
+    "brier_difference": null,
+    "case_differences": {},
+    "interval": null,
+    "missing_ids": [
+      "43",
+      "44",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "55",
+      "56",
+      "57",
+      "58"
+    ],
+    "n": 0
+  },
+  "primary": {
+    "annex_overturned": [
+      "46",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53"
+    ],
+    "blocks": 9,
+    "counts": {
+      "enacted": 4,
+      "no_complete_change": 9,
+      "reversed_first": 2
+    },
+    "enactment_ids": [
+      "55",
+      "56",
+      "57",
+      "58"
+    ],
+    "equal_proceeding": 0.2222222222222222,
+    "interval": [
+      0.0,
+      0.6666666666666666
+    ],
+    "missing_ids": [],
+    "n": 15,
+    "proceedings": 9,
+    "rate": 0.26666666666666666,
+    "successes": 4,
+    "unassessed": 0
+  },
+  "reference": {
+    "enacted": 11,
+    "excluded_already_amended": 4,
+    "no_complete_change": 17,
+    "reversed_first": 10
+  },
+  "reference_sensitivity": {
+    "brier": [
+      0.19903849110822067,
+      0.20264270437053156
+    ],
+    "combinations": 144,
+    "mean_p": [
+      0.20994843833553511,
+      0.315997926320507
+    ]
+  },
+  "window": [
+    "2019-08-01",
+    "2024-07-31"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "data/uk-declaration-remedy/adjudication.md": "fc9a5250c9dcff1957bb72f52d400c4a378fe86da1d987133152a6adac224030",
+    "data/uk-declaration-remedy/annex-a-statuses.csv": "15d1809c2a9178cf9734cd909806dedc722ecce644c5d0f6bc77d43bc58c60c1",
+    "data/uk-declaration-remedy/declarations.csv": "d44772349a8dca4a7f71d5470b34352d128bb3a7da1ccdeb27784ca340f1c8ef",
+    "data/uk-declaration-remedy/events.csv": "56cb56adcde78c474c2ccc24bcb427253a8300e38e11c3a47a2b912ee7d732e8",
+    "data/uk-declaration-remedy/evidence-sources.csv": "b90ba4e3f057b3024a5a22efb5a064b374d3e19a3dd66691d1c624afcbbaee51",
+    "data/uk-declaration-remedy/sources.json": "68ca60405260864355d9f8aa5bd155a16a9e6598ea51f1929e4ce4fc074e48d1",
+    "docs/uk-declaration-remedy-protocol.md": "8aeaee285196b31cdc0414219a58ecd10c1a0b831223738132fe99a41871bae2",
+    "scripts/check_uk_declaration_register.py": "20d92b89983da6589bfb68f92116ec9b54317a51ae2d4337af4d212346805dc7",
+    "scripts/uk_declaration_study.py": "ca769e71caffdf9f4fb096b5e2c3807e425538badc25f6a595c1af2575b98fe4"
+  },
+  "outputs": {
+    "anchor-sensitivity.csv": "6b9b2386615a82fe16e1011c431c2f5a0d3191e4a1a1bf82b7a916664c616884",
+    "bounds.csv": "580562c09f36a3515aec1db2dcb230bb9cd902bc80240cb9bf98275b36669939",
+    "leave-one-out.csv": "427d0945c7ec6381083b6a4a33f86d065231af04c28b90cfa0062099e938ff6d",
+    "outcomes.csv": "95f07cc96e23bd937d84fb226e1f28891e1c5f16b3129496312e8dad60621f79",
+    "scores.csv": "3f915766d814ff4cd37849fbbdcc6679f457543e103838a13245d902b60b8b2a",
+    "sensitivity.csv": "1d0be0078cf9a6c6dfc7b883ca1a57e2eb8a3b72c79a1da133dd9b6f13615486",
+    "summary.json": "3430486b335f928843b48cb3c1ab15831f07972abefa4c8fc156006c5d3b2fca",
+    "training-joint.csv": "d9d557f3a783e468d38a1b364784b9bc15206a84689f508b74a9bea85016acc2",
+    "training-sensitivity.csv": "3a320380fd8de9ae2f8b53003cabfb48959cf3bf19fb03226af037561ecb698e",
+    "training.csv": "037f3609df90ccdd6c5f2413c4247b7935dd55a46cf8083026c9d2c46371f405"
+  }
+}

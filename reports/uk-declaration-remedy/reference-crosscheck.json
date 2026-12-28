@@ -1,0 +1,23 @@
+{
+  "changed_binary_labels_if_remaining_dates_used": [],
+  "different_first_dates_after_followup": [
+    "44",
+    "47",
+    "55"
+  ],
+  "different_first_dates_before_followup": [
+    "5",
+    "10",
+    "13",
+    "14",
+    "16",
+    "17",
+    "44",
+    "47",
+    "55"
+  ],
+  "matched_proceedings": 54,
+  "reference": "Stuart Wallace (2026), https://doi.org/10.5518/1931",
+  "remedial_time_rows": 11,
+  "sha256": "1f7a2c81a91006731aa870ca07e0e831434e7a13545a156a696a8c6d80c408c5"
+}
