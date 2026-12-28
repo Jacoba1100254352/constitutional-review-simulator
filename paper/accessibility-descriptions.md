@@ -10,23 +10,28 @@ and 39.47% of 285,180 merits cases. Under follow-up all 499,200 cases reach
 the merits and 187,787 are invalidated, or 37.62% on either denominator.
 The two designs therefore switch order.
 
-`fig:model-pipeline`: Flow diagram showing the simulator pipeline as separate
-audit points: institutional design set, world and case generation, institutional
-routing, decision process, outputs and reports, legislative-output stress
-signals, intake and access filters, emergency and merits review, compliance,
-reaction, cost, and period turnover or political-culture state.
+`fig:model-pipeline` shows how design rules and a generated docket enter
+selection and routing. The optional legislative input affects the docket.
+Emergency and merits decisions precede compliance and cost. Case outcomes
+supply reports and update the state for subsequent cases and periods.
 
 `fig:emergency-docket`: Horizontal grouped bar chart comparing six court-design
 scenarios on emergency-process irregularity, emergency reason-giving, and merits
 follow-up. The current-style court is marked `CUR*` and has higher emergency-process irregularity than the
 reasoned emergency, dual-court, council and hybrid designs.
 
-`fig:paired-import`: Supplementary line chart comparing directional display
-scores across five docket sources: generated baseline, all imported legislative
-rows, high-capture imports, high-volatility imports, and low-mandate imports.
-The current-style court is marked `CUR*`. The designs move differently as the
-docket source changes, showing why imported legislative outputs are useful
-stress tests.
+`fig:paired-import` compares seven designs on a common zero-to-one scale.
+Each entry labels the value of its horizontal bar.
+
+| Design | Generated | All imports | High capture | High volatility | Low mandate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Current | 0.496 | 0.630 | 0.594 | 0.554 | 0.568 |
+| Reasoned review | 0.607 | 0.706 | 0.703 | 0.645 | 0.656 |
+| Dual courts | 0.603 | 0.694 | 0.638 | 0.646 | 0.616 |
+| Council | 0.592 | 0.694 | 0.692 | 0.659 | 0.674 |
+| Hybrid | 0.616 | 0.710 | 0.697 | 0.660 | 0.654 |
+| Weak form | 0.652 | 0.721 | 0.702 | 0.700 | 0.714 |
+| Required response | 0.629 | 0.708 | 0.706 | 0.670 | 0.636 |
 
 `fig:cost-score`: Scatterplot of baseline total institutional cost against
 democratic constitutionalism. The current-style court is marked `CUR*`.

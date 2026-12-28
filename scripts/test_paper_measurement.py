@@ -1,5 +1,6 @@
 """Publication gates must preserve period-specific checks and display genuine misses."""
 
+import re
 import sys
 import tempfile
 from contextlib import redirect_stderr
@@ -59,6 +60,34 @@ class PaperMeasurementTests(unittest.TestCase):
         for field, value in (("democraticConstitutionalism", "0.54"), ("totalInstitutionalCost", "0.66")):
             with self.assertRaises(ValueError):
                 figures.check_scatter_bounds([{**rows[0], field: value}], "totalInstitutionalCost", (0.25, 0.65))
+
+    def test_paired_scores_cover_a_unit_scale_and_match_accessible_text(self):
+        values = {(r["scenarioKey"], r["caseKey"]): float(r["directionalScore"])
+                  for r in figures.read_rows(figures.PAIRED_CSV)}
+        expected = [values[k, c] for k, _ in figures.PAIRED_SCENARIOS for c, _ in figures.PAIRED_CASES]
+        self.assertEqual(len(expected), 35)
+        self.assertLess(min(expected), .5)
+        with patch.object(figures, "write") as output:
+            figures.generate_paired_scores()
+        chart = output.call_args.args[1]
+        marked = re.findall(r"\\makebox\(0,0\)\{([01]\.\d{3})\}", chart)
+        lengths = re.findall(r"black!78\}\\rule\{([\d.]+)mm\}", chart)
+        self.assertEqual(marked, [f"{v:.3f}" for v in expected])
+        self.assertEqual(lengths, [f"{v * 18:.3f}" for v in expected])
+        description = quality.ACCESSIBILITY.read_text(encoding="utf-8")
+        for k, label in figures.PAIRED_SCENARIOS:
+            entries = " | ".join(f"{values[k, c]:.3f}" for c, _ in figures.PAIRED_CASES)
+            self.assertIn(f"| {label} | {entries} |", description)
+
+    def test_incomplete_duplicate_and_unbounded_paired_scores_fail(self):
+        rows = figures.read_rows(figures.PAIRED_CSV)
+        first = next(r for r in rows if r["caseKey"] == "synthetic-baseline"
+                     and r["scenarioKey"] == "current-federal-court")
+        rest = [r for r in rows if r is not first]
+        for edits in ([], [first, first], [dict(first, directionalScore="nan")],
+                      [dict(first, directionalScore="1.01")], [dict(first, directionalScore="-0.01")]):
+            with patch.object(figures, "read_rows", return_value=rest + edits), self.assertRaises(ValueError):
+                figures.generate_paired_scores()
 
     def setUp(self):
         self.profiles = [("canada", "court", "Canada")]

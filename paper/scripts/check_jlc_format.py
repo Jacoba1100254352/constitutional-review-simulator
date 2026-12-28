@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path
 
 from word_count import WORD_LIMIT, count_words
+import generate_figures as figures
 from generate_tables import VALIDATION_PROFILES, latex_escape
 from generate_historical_tables import generate as check_historical_publication
 
@@ -150,6 +151,54 @@ def validate_figure_point_labels() -> None:
         validate_rendered_figure_labels(path)
 
 
+def check_scatter_positions(path: Path, pdf: Path) -> None:
+    """Look for each square at its CSV coordinates after TeX lays out the picture."""
+    if path.stem not in {"cost_score_scatter", "mechanism_tradeoff_scatter"}:
+        return
+    cost = path.stem == "cost_score_scatter"
+    designs = figures.BASELINE_SCATTER_SCENARIOS if cost else figures.MECHANISM_SCENARIOS
+    field, lo, hi = ("totalInstitutionalCost", .25, .65) if cost else ("vetoRelocationRisk", 0, .55)
+    # The noindent 128 x 86 mm plot starts one inch from each edge in
+    # this isolated rendering. At 254 dpi each millimetre spans 10 pixels.
+    image = subprocess.check_output([
+        "pdftoppm", "-singlefile", "-gray", "-r", "254", "-x", "254", "-y", "254",
+        "-W", "1280", "-H", "860", str(pdf),
+    ])
+    header = re.match(rb"P5\s+1280\s+860\s+255\r?\n", image)
+    if not header or len(image) - header.end() != 1280 * 860:
+        fail("Unexpected Poppler grayscale raster")
+    pixels = image[header.end():]
+
+    def dark(x, y):
+        return pixels[y * 1280 + x] < 145
+
+    # Locate the axes in the raster. Whitespace outside the picture can
+    # move the entire plot. The coordinates relative to its axes must hold.
+    x_axis = [x for x in range(190, 251) if sum(dark(x, y) for y in range(120, 720)) > 530]
+    y_axis = [y for y in range(680, 741) if sum(dark(x, y) for x in range(190, 1170)) > 870]
+    if not x_axis or not y_axis:
+        fail(f"Could not locate axes in {path.name}")
+    left, bottom = sum(x_axis) / len(x_axis), sum(y_axis) / len(y_axis)
+    rows = [r for r in figures.baseline_rows() if r["scenarioKey"] in designs]
+    if sorted(r["scenarioKey"] for r in rows) != sorted(designs):
+        fail(f"Incomplete or duplicated scatter input for {path.name}")
+    for row in rows:
+        # Reconstruct the scales independently of generate_figures.coord().
+        x = round(left + 920 * (float(row[field]) - lo) / (hi - lo))
+        y = round(bottom - 580 * (float(row["democraticConstitutionalism"]) - .55) / .20)
+        if not left - 1 <= x <= left + 921 or not bottom - 581 <= y <= bottom + 1:
+            fail(f"Outside scatter axes in {path.name}")
+        if cost and row["scenarioKind"] == "synthetic_mechanism":
+            # An open square has four edges about 8.5 pixels from its centre.
+            # Allow a pixel for rounding, and a second for PDF rasterisation.
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if not any(all(dark(x + r*dx + t*dy, y + r*dy + t*dx) for t in range(-4, 5))
+                           for r in range(6, 12)):
+                    fail(f"{path.name} displaced open marker for {row['scenarioKey']} at {x},{y}")
+        elif not all(dark(x + dx, y + dy) for dx in range(-5, 6) for dy in range(-5, 6)):
+            fail(f"{path.name} displaced filled marker for {row['scenarioKey']} at {x},{y}")
+
+
 def validate_rendered_figure_labels(path: Path) -> None:
     source = path.read_text(encoding="utf-8")
     if not any(label in source for label in SCENARIO_POINT_LABELS):
@@ -162,12 +211,15 @@ def validate_rendered_figure_labels(path: Path) -> None:
         document.write_text(
             "\n".join(
                 [
-                    r"\documentclass{article}",
+                    r"\documentclass[11pt]{article}",
+                    r"\usepackage[letterpaper,margin=1in]{geometry}",
+                    r"\usepackage[T1]{fontenc}",
+                    r"\usepackage{lmodern}",
                     r"\usepackage{xcolor}",
                     r"\usepackage{graphicx}",
                     r"\pagestyle{empty}",
                     r"\begin{document}",
-                    r"\input{fragment.tex}",
+                    r"\noindent\input{fragment.tex}",
                     r"\end{document}",
                     "",
                 ]
@@ -187,6 +239,7 @@ def validate_rendered_figure_labels(path: Path) -> None:
             stderr=subprocess.DEVNULL,
             check=True,
         )
+        check_scatter_positions(path, temp / "figure-check.pdf")
         bbox = subprocess.run(
             ["pdftotext", "-bbox", "figure-check.pdf", "-"],
             cwd=temp,

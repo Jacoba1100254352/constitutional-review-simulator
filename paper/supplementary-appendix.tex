@@ -141,7 +141,7 @@ The matrix retains both architecture and mechanism rows. Figures~\ref{fig:cost-s
 \centering
 \small
 \input{figures/cost_score_scatter}
-\caption{Total cost and democratic constitutionalism for baseline architectures and mechanisms. Cost enters through feasibility and other components. OpenAI Codex assisted with the plotting code.}
+\caption{Total cost and democratic constitutionalism for baseline architectures and mechanisms. The pre-enactment (PRE) and abstract review (ABS) points nearly coincide. Cost enters through feasibility and other components. OpenAI Codex assisted with the plotting code.}
 \label{fig:cost-score}
 \medskip
 \input{figures/mechanism_tradeoff_scatter}
@@ -155,12 +155,12 @@ I vary emergency pressure, appointment polarization, rights-threat rate, public 
 \input{tables/supplement_sensitivity_matrix}
 
 \section*{Legislative-Output Docket Stress}
-This separate exercise uses an imported legislative CSV. Imported rows change docket stress fields such as rights threat, public support, legislative mandate, policy-domain mix, capture pressure, volatility, and emergency pressure; they do not change the constitutional-review rules. Figure~\ref{fig:paired-import} reports the directional display-score movement under these docket sources.
+This separate exercise uses an imported legislative CSV. Imported rows change docket stress fields such as rights threat, public support, legislative mandate, policy-domain mix, capture pressure, volatility, and emergency pressure; they do not change the constitutional-review rules. Figure~\ref{fig:paired-import} reports the directional score under each source. The current-style court scores 0.496 with generated cases and 0.630 with all imported rows. Among the seven designs, weak form has the highest score with all imports. Under high capture, mandatory response leads reasoned review by just 0.003. I treat that difference as a tie.
 
 \begin{figure}[hbt!]
 \centering
-\input{figures/paired_import_lines}
-\caption{Directional display scores under generated and legislative-output docket sources. SB means generated baseline, ALL all imported rows, CAP high capture, VOL high volatility, and MAND low mandate. CUR* marks the current-style scenario. OpenAI Codex assisted with the plotting code.}
+\input{figures/paired_import_scores}
+\caption{Directional scores by docket source. The first column uses generated cases. The other columns apply all imported legislative rows or the specified subset. Each bar runs from zero to the printed value on a unit scale. OpenAI Codex assisted with the plotting code.}
 \label{fig:paired-import}
 \end{figure}
 
