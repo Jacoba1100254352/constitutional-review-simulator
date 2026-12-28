@@ -207,7 +207,11 @@ test: build
 	java $(JAVA_PROPS) -cp out/main:out/test courtsim.SimulatorTests
 	python3 -m unittest discover -s scripts -p 'test_*measurement*.py'
 
-ci: paper-historical-check calibration-check research-data-check court-profile-check historical-scores-check test campaign paired-campaign validation-check benchmark-preservation-check empirical-platform-check sensitivity-check historical-study-check historical-analysis-check historical-analysis-validation-check paper supplement submission-bundle
+.PHONY: comparative-range-check
+comparative-range-check:
+	python3 -B scripts/audit_comparative_ranges.py
+
+ci: paper-historical-check calibration-check research-data-check court-profile-check historical-scores-check test campaign paired-campaign validation-check benchmark-preservation-check empirical-platform-check sensitivity-check comparative-range-check historical-study-check historical-analysis-check historical-analysis-validation-check paper supplement submission-bundle
 
 clean:
 	rm -rf out

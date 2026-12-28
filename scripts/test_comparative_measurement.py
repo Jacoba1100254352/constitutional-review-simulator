@@ -4,11 +4,23 @@ import sys
 import unittest
 from unittest.mock import patch
 
+from audit_comparative_ranges import summary
+
 with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "paper/scripts"), *sys.path]):
     from audit_estimands import sign_patterns, summarize
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_resample_counts_by_whole_run(self):
+        result = summary([(0, 0), (1, 1), (0, 9)], [(0, 0, 0), (1, 1, 2), (1, 2, 2)])
+        self.assertAlmostEqual(float(result["pooled"]), .1)
+        self.assertEqual(result["definedReplicates"], 2)
+        self.assertAlmostEqual(float(result["lower"]), .975 / 19 + .025 * 2 / 11)
+        self.assertAlmostEqual(float(result["upper"]), .025 / 19 + .975 * 2 / 11)
+        self.assertIsNone(summary([(0, 0)], [(0,)])["pooled"])
+        with self.assertRaises(ValueError):
+            summary([(1, 0)], [(0,)])
+
     def test_different_denominators(self):
         out = summarize([0, 1, 0], [0, 1, 9])
         self.assertEqual((out["supported"], out["numerator"], out["denominator"]), (2, 1, 10))

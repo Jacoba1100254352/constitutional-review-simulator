@@ -1,0 +1,17 @@
+{
+  "estimand": "ratio of summed counts, resampling full runs within validation preset",
+  "hashes": {
+    "reports/constitutional-review-campaign-v0.csv": "af22a968ae439149de025e7724faef160f95226040cfc2383969166acef9f423",
+    "reports/constitutional-review-paired-import-v1.csv": "ed78c3cc03b51356d8589fd3e8784392a7d31d3295c23bb2f69c934fd2fa3489",
+    "reports/constitutional-review-sensitivity-v1.csv": "e546fef9c3d733cd40db4ab0624267ccbbb3e9457fb2977c3c956baa396e4bcf",
+    "reports/constitutional-review-validation-v1-calibration.csv": "134a6b240d67cacd3c71f77bc0efd085303d7f32bd37f577291a5a45c67fb147",
+    "reports/constitutional-review-validation-v1-cases.csv.gz": "376bc0e9c44dce16e1d86b4cec02e633882737c01388d4ac8ef9c043b58bc84f",
+    "reports/constitutional-review-validation-v1.csv": "1a0a8e333bb97ba2c0bfd1587a2d69620179750310e2053d21f02f2719d30104",
+    "scripts/audit_comparative_ranges.py": "3e78a01d31f96dec4a34e056df5b60677661868976ffdc18fa33bbf8c1a493d8",
+    "src/main/java/courtsim/experiment/CampaignCalibrationEvaluator.java": "d5d90d294d803e30358ca213c0640b9c2319f1d16957738d6d885eadcd87cacb"
+  },
+  "method": "linear percentile at .025 and .975",
+  "outputSha256": "d85cac1fdc7cc720277a141f1653823c88f4f990ef08092afaca6a0d94ce5e5c",
+  "replicates": 2000,
+  "seed": 20261228
+}
