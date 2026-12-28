@@ -32,9 +32,12 @@ The [supplement](../paper/supplementary-appendix.tex) at `456e00f` has SHA-256
 `27458f1d014f154bd712d52417dd73c7e640caa992e42481d2da4a9f4a30f582`.
 Its Figure 5 corrects the display of the 35 paired docket scores. The
 score data and the article text stayed the same as at `18acc17`.
-The [UK register and note](../docs/uk-declaration-rebuild.md) at
-`895bbedcd783419c65a1f057fd65e0f88ea713ed` supply no input to either
-Cumulative edition.
+The separate [UK register and note](../docs/uk-declaration-rebuild.md)
+supply no input to either Cumulative edition. The packet at
+`895bbedcd783419c65a1f057fd65e0f88ea713ed` gained a court attribution
+for an unreported judgment at `af979e44437375052b21bc1ae6e0391392bebd38`.
+Only the UK input hashes changed in the results manifest. The dates,
+outcomes and calculated estimates agree exactly across those two revisions.
 
 The two archived manuscript hashes remain
 `b36a1a4c37932aca35e728f03c4bc6b252f0daa9398ed99568baa6fc2ce95d30`
