@@ -20,7 +20,7 @@ ANCHOR_EVIDENCE = {
 SCOPES = {"in_scope", "transitional", "uncommenced", "common_law", "already_amended"}
 JUDICIAL = {
     "declaration_affirmed", "reversed", "reversal_affirmed", "reinstated",
-    "appeal_review", "related_ruling",
+    "appeal_review", "related_ruling", "declaration_on_appeal", "reasons_published",
 }
 LEGISLATIVE = {
     "prior_change", "framework_enacted", "framework_commenced", "remedy_enacted", "remedy_commenced",
@@ -106,7 +106,7 @@ def check_records(anchors, events, sources, snapshots):
         if source["kind"].startswith("judgment_"):
             require(source["source_date"] == row["anchor_date"], f"Ruling date mismatch {key}")
         if row["draft_anchor_date"] != row["anchor_date"]:
-            require(row["coding_note"] and date.fromisoformat(row["draft_anchor_date"]) <= anchor,
+            require(row["coding_note"] and date.fromisoformat(row["draft_anchor_date"]) <= first_seen[key],
                     f"Unexplained anchor revision {key}")
         support = sources[row["support_source"]]
         require(support["kind"] == "report_pdf" and
@@ -148,7 +148,7 @@ def check_records(anchors, events, sources, snapshots):
         if kind.endswith("_commenced"):
             start = key, kind.replace("commenced", "enacted"), ref
             require(start in seen and seen[start] <= day, f"Unmatched commencement {key} {ref}")
-        if kind in ("reversal_affirmed", "reinstated"):
+        if kind in ("reversal_affirmed", "reinstated", "declaration_on_appeal", "reasons_published"):
             require(any(i == key and k == "reversed" and t < day for (i, k, _), t in seen.items()),
                     f"No earlier reversal for {key}")
     for key, row in declarations.items():

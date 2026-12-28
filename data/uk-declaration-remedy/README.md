@@ -41,8 +41,9 @@ The three linked tables record a retrospective reading of public evidence.
   in `evidence-sources.csv`. Some early orders are available here only
   through the Ministry's description. `date_locator` supports the anchor.
   `draft_anchor_date` preserves the starting chronology. A ruling fixing
-  relief takes priority over a judgment offering reasons. The sole
-  `judgment_date_only` row also has a reporting-period upper bound.
+  relief takes priority over a judgment offering reasons. For judgment proxies 5 and 13 the later appellate date bounds the
+  initial order. For 58 the upper date assumes the Ministry's stated reporting
+  window. See the separate test of enrollment outside it.
 * `scope` records statutory eligibility and special treatment of transitional
   or uncommenced law. `support_source` and `support_locator` identify the
   historical evidence used to establish the label. `coverage_through`
@@ -52,8 +53,9 @@ The three linked tables record a retrospective reading of public evidence.
   legislative chain, with space-separated identifiers. An empty field
   provides no affirmative evidence of a remedy or its absence.
 * `events.csv` retains the original event types, adds separately identified
-  prior changes, partial and related actions, proposals, appeals and policy
-  announcements, and corrects dates and scope where indicated. It is a
+  prior changes, partial and related actions, proposals, appeals, policy
+  announcements, reasons issued separately from judgment and a later declaration
+  on appeal. The adjudication record explains corrections. It is a
   focused event history, not an exhaustive docket of every filing. Use
   `date_source` and `date_locator` for timing and `link_source` and
   `link_locator` for the connection to a declaration. A page or judgment
@@ -64,7 +66,8 @@ The three linked tables record a retrospective reading of public evidence.
   instruments and explanatory material. PDF locators count from page one
   of the file. Judgment numbers are paragraph references. The source date
   is publication for a report, delivery for a decision, assent for an Act
-  or making for an instrument. A locator-only entry points to a named
+  or making for an instrument. For UTTL the source date points to publication
+  of the reasons, eight days after the judgment. A locator-only entry points to a named
   record without asserting a byte-stable copy. Those entries and undated
   memoranda do not supply stand-alone public availability dates.
 

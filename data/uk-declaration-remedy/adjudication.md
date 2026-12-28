@@ -1,9 +1,9 @@
 # Reading the disputed records
 
 The source codes below resolve through [the evidence index](evidence-sources.csv).
-The starting draft held 64 anchors and 81 events. I retained each observation,
-checked the date and provision separately, and added subsequent or omitted
-events. The annex remains evidence of the published classification even
+The starting draft held 64 anchors and 81 events. I checked timing
+and legal scope separately. The revised chronology has 140 events and retains
+the original anchor in each row. The annex remains evidence of the published classification even
 where a court or instrument leads to a different research code. No second
 human coder has adjudicated the disputed readings.
 
@@ -51,6 +51,29 @@ pending bill from an enacted change. M26 pp43–45 and 51–52 supply the later
 case review. A definitive assignment of numbers to individual first-instance
 orders would require an itemized official crosswalk. The second four
 declarations have their own later anchors.
+
+## Checking earlier anchors against other evidence
+
+After the first calculation I compared all 54 proceedings with [Stuart
+Wallace's dataset](https://doi.org/10.5518/1931) and checked discrepancies
+against reported judgments. The workbook prompted review, without supplying
+any outcome to the estimator. The provisional register had nine different
+first dates. In six early proceedings I changed the anchor. This is a
+post-estimation source correction. All six cases precede the evaluation
+window. The remaining differences concern 44, 47 and 55–57 above.
+
+| Number | First declaration, appeal and effect |
+| --- | --- |
+| 5 | ROTH, case heading and holding, puts Sullivan J's decision on 5 December 2001. Use that judgment as a proxy, with the ROTHC appeal of 22 February 2002 as the upper limit. The 7 November 2002 Act qualifies from either start. |
+| 10 | UTTL 11–13 identifies a refusal by Moses J and a declaration on appeal. Use UTTC's date, 30 July 2003. UTTL's heading distinguishes judgment on 22 July 2004 from reasons on 30 July. M19 p48 follows the refusal and reasons dates. Both chronologies end in a competing reversal. |
+| 13, 14 | WIL 52 announces relief with terms to follow. HL records an appeal upholding Moses J. HOO's date and HOOL 52 identify the other first-instance declaration. Both rulings date to 14 February 2002. Earlier changes to these provisions remain exclusions even at the earlier date. |
+| 16 | SIACP s30(2)(b) and (3)(c) gave SIAC the relevant court powers. SIACR 1 identifies a section 4 declaration on 30 July 2002. SIACR 134 sets aside that order on 25 October. SIACH 73 makes a further declaration on 16 December 2004. The first 24 months had ended. Retain one number and score the first reversal. Starting at the Lords decision as in M19 p51 instead gives a timely 2005 enactment. This is the sole changed historical binary label. |
+| 17 | MORR 38–39 and MORRC's opening account identify the earlier declaration of 7 October 2004. M19 pp51–52 uses the appeal date. The 2008 Act is late either way. |
+
+The original dates, alternative legal choices and loss differences are
+recoverable from the two registers and the study's sensitivity outputs.
+The earlier appeals are retained to explain why an annual heading can
+identify a real judgment while starting the wrong clock.
 
 ## Earlier cases used for comparison
 
